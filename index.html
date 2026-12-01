@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tống Bảo Duy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a designer's portfolio that feels like opening his working file: playful, precise, product-grade
+   IDEA   a design-tool canvas: dot grid, selection boxes with live dimensions, cursors, sticky comments, frames
+   PICTURE a working mini version of his no-code Landing Page builder (drag, reorder, desktop/mobile preview, exported code)
+   COLOUR white dot canvas, selection cobalt #2b45f5 dominant, coral #ff5a3c accent, sticky yellow #ffd84d; night #121318
+   TYPE   Unbounded 700 for display, Be Vietnam Pro for text (both carry Vietnamese)
+   LAYOUT hero: giant selected name across the top, intro left + inspector right; then a full-bleed cobalt demo band; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121318);--dot:light-dark(#d9dbe6,#2b2e3b);--ink:light-dark(#11131f,#f0f1f7);--mut:light-dark(#585d73,#a6aac0);--line:light-dark(#e3e4ee,#2a2d3c);--lil:light-dark(#eeecff,#1b1d2c);--card:light-dark(#ffffff,#1a1c27);--sel:#2b45f5;--sel2:light-dark(#2b45f5,#8394ff);--coral:#ff5a3c;--sticky:#ffd84d;--disp:"Unbounded","Be Vietnam Pro",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,92px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.dots{background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.4px);background-size:22px 22px}
+h2{font:700 clamp(28px,3.4vw,44px)/1.08 var(--disp);letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.sub{color:var(--mut);font-size:17px;max-width:40em;margin:0 0 36px}
+.fl{font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.fl::before{content:"";width:12px;height:12px;border:2px solid currentColor;border-radius:2px}
+/* toolbar */
+.bar{position:sticky;top:0;z-index:20;background:light-dark(rgba(255,255,255,.92),rgba(18,19,24,.92));backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--sel);color:#fff;display:grid;place-items:center;font:800 13px var(--disp);flex:none;text-decoration:none}
+.file{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file span{color:var(--mut);font-weight:400}
+.tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;text-decoration:none;font-size:14px;padding:9px 12px;border-radius:8px;color:var(--mut)}
+.tabs a:hover{background:var(--lil);color:var(--ink)}
+.share{flex:none;background:var(--sel);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:0 16px;min-height:40px;display:inline-flex;align-items:center;border-radius:10px}
+/* hero */
+.selbox{position:relative;display:inline-block;padding:4px 14px 8px;outline:2px solid var(--sel2);margin:26px 0 54px}
+.selbox i{position:absolute;width:11px;height:11px;background:var(--bg);border:2px solid var(--sel2)}
+.selbox i:nth-of-type(1){left:-6px;top:-6px}.selbox i:nth-of-type(2){right:-6px;top:-6px}.selbox i:nth-of-type(3){left:-6px;bottom:-6px}.selbox i:nth-of-type(4){right:-6px;bottom:-6px}
+h1{font:800 clamp(40px,8.4vw,118px)/1.02 var(--disp);letter-spacing:-.035em;margin:0;text-wrap:balance}
+.dim{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);background:var(--sel);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cur{position:absolute;display:flex;align-items:flex-start;gap:2px;pointer-events:none;z-index:2}
+.cur b{font-size:12px;font-weight:600;color:#fff;padding:3px 9px;border-radius:0 8px 8px 8px;margin-top:16px;white-space:nowrap}
+.cur.me{left:-14px;top:-30px}.cur.me b{background:var(--sel)}
+.cur.you{right:4%;bottom:-70px;animation:drift 6s ease-in-out infinite}.cur.you b{background:var(--coral)}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-90px,-34px)}}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.role{font-size:21px;font-weight:700;margin:0 0 12px}
+.lead{font-size:17px;color:var(--mut);margin:0 0 26px;max-width:36em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid var(--ink);background:none;color:var(--ink)}
+.btn.p{background:var(--sel);border-color:var(--sel);color:#fff}
+.sticky{background:var(--sticky);color:#1d1a0b;padding:18px 20px 16px;border-radius:4px 4px 14px 4px;transform:rotate(-1.6deg);box-shadow:0 10px 24px -14px rgba(60,50,0,.6);max-width:420px}
+.sticky p{margin:0 0 8px;font-weight:600;font-size:16px}
+.sticky small{font-size:13px}
+.insp{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.insp header{font-size:13px;font-weight:600;padding:10px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mut)}
+.insp dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto}
+.insp dt,.insp dd{padding:11px 16px;border-bottom:1px solid var(--line);margin:0}
+.insp dt{color:var(--mut);font-size:15px}
+.insp dd{font-weight:700;text-align:right;white-space:nowrap}
+.insp dd.big{color:var(--sel2);font-family:var(--disp)}
+.insp dl>*:nth-last-child(-n+2){border-bottom:0}
+/* demo band */
+.demo{background:var(--sel);color:#fff}
+.demo .sub{color:#dfe4ff}
+.demo .fl{color:#cdd4ff}
+.bld{background:#fff;color:#11131f;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:180px minmax(0,1fr) 260px;box-shadow:0 30px 60px -30px rgba(5,10,70,.6)}
+.btop{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:#f1f2f8;border-bottom:1px solid #e3e4ee}
+.btop .nm{font-weight:700;font-size:14px;margin-right:auto}
+.seg{display:inline-flex;background:#e3e5f0;border-radius:10px;padding:3px}
+.seg button,.tb{border:0;background:none;min-height:36px;padding:0 12px;border-radius:8px;font-size:14px;color:#3b3f55}
+.seg button[aria-pressed=true]{background:#fff;color:#11131f;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tb{background:#fff;border:1px solid #dcdeea}
+.tb:disabled{opacity:.45;cursor:default}
+.pal{background:#f7f7fc;border-right:1px solid #e3e4ee;padding:14px;display:flex;flex-direction:column;gap:8px}
+.pal h3,.cpanel h3{font-size:13px;margin:0 0 4px;color:#585d73;font-weight:600}
+.pi{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1px solid #e3e4ee;background:#fff;border-radius:10px;font-size:14px;color:#11131f;cursor:grab;text-align:left}
+.pi:hover{border-color:var(--sel)}
+.sw{width:20px;height:20px;border-radius:5px;flex:none}
+.sw-hero{background:linear-gradient(120deg,#ffb199,#ff5a3c)}.sw-feat{background:#eceaff}.sw-price{background:#fff;border:2px solid var(--sel)}.sw-form{background:#ffd84d}.sw-foot{background:#11131f}
+.hint{font-size:12px;color:#7a7f99;margin-top:auto}
+.cv{background:#e9eaf3;padding:22px;overflow:hidden}
+.page{background:#fff;margin:0 auto;max-width:760px;min-height:400px;padding:14px;display:flex;flex-direction:column;gap:12px;border-radius:10px;transition:max-width .35s ease}
+.page.m{max-width:340px}
+.blk{position:relative;padding:8px;border-radius:8px;outline:2px solid transparent;cursor:grab}
+.blk:hover{outline-color:rgba(43,69,245,.35)}
+.blk.on{outline-color:var(--sel)}
+.blk .bl{display:none;position:absolute;left:6px;top:-11px;background:var(--sel);color:#fff;font-size:11px;font-weight:600;padding:1px 7px;border-radius:4px;z-index:1}
+.blk.on .bl{display:block}
+.ops{position:absolute;right:6px;top:-18px;display:flex;gap:4px;z-index:1}
+.ops button{width:36px;height:36px;border-radius:8px;border:0;background:#11131f;color:#fff;font-size:15px}
+.ind{height:4px;border-radius:2px;background:var(--coral)}
+.empty{flex:1;display:grid;place-items:center;text-align:center;border:2px dashed #b9c0f5;border-radius:10px;color:#4a5bd8;font-weight:600;padding:20px}
+.blk i{display:block;height:8px;border-radius:4px;background:#d9dbe8;margin:6px 0}
+.b-hero{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;background:linear-gradient(120deg,#ffb199,#ff5a3c);border-radius:8px;padding:20px}
+.b-hero i{background:#fff}.b-hero .t1{height:14px;width:85%}.b-hero .t2{width:60%;opacity:.8}.b-hero .cta{width:80px;height:24px;background:#11131f;border-radius:6px;margin-top:14px}
+.b-hero .pic{min-height:80px;border-radius:8px;background:rgba(255,255,255,.75)}
+.b-feat,.b-price,.b-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.b-feat>div{background:#f3f4ff;border-radius:8px;padding:12px}
+.b-feat .ic{width:22px;height:22px;border-radius:6px;background:var(--coral)}
+.b-feat .l2{width:70%}
+.b-price>div{border:1px solid #e3e4ee;border-radius:8px;padding:12px}
+.b-price>div.hot{border:2px solid var(--sel);background:#f3f4ff}
+.b-price b{display:block;height:16px;width:50%;background:#11131f;border-radius:4px;margin:8px 0}
+.b-price .bx{height:18px;background:var(--sel);border-radius:5px;margin-top:12px}
+.b-form{background:#fff4c2;border-radius:8px;padding:16px}
+.b-form .l1{width:40%;height:12px;background:#1d1a0b}
+.b-form .row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:10px}
+.b-form span{height:30px;background:#fff;border:1px solid #e6dca8;border-radius:6px}
+.b-form em{width:84px;height:30px;background:var(--sel);border-radius:6px}
+.b-foot{background:#11131f;border-radius:8px;padding:16px}
+.b-foot i{background:#3a3d55}
+.page.m .b-hero,.page.m .b-feat,.page.m .b-price,.page.m .b-foot,.page.m .b-form .row{grid-template-columns:minmax(0,1fr)}
+.page.m .b-form em{width:100%}
+.cpanel{background:#11131f;color:#e8eaff;padding:14px;display:flex;flex-direction:column;gap:10px}
+.cpanel h3{color:#9ea3c4}
+.cpanel pre{margin:0;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;white-space:pre;flex:1}
+.cpanel .tb{background:#1f2236;color:#e8eaff;border-color:#33374f;align-self:flex-start}
+.binfo{font-size:13px;color:#585d73;white-space:nowrap}
+.note{font-size:14px;color:#cdd4ff;margin:16px 0 0}
+/* case study */
+.case{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cmp{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:600/380;background:#fff}
+.cmp>div{position:absolute;inset:0}
+.cmp svg{width:100%;height:100%;display:block}
+.knob{position:absolute;top:0;bottom:0;width:2px;background:var(--coral);transform:translateX(-1px);pointer-events:none}
+.knob::after{content:"";position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,255,255,.9)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.cmp .lb{position:absolute;bottom:10px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:5px;pointer-events:none}
+.lb.l{left:10px;background:#11131f;color:#fff}.lb.r{right:10px;background:var(--coral);color:#fff}
+.cap{font-size:14px;color:var(--mut);margin:10px 0 0}
+.facts{display:grid;gap:18px}
+.facts h3{font-size:15px;margin:0 0 4px;color:var(--sel2)}
+.facts p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--lil);color:var(--sel2);white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:44px}
+.node{border:2px solid var(--ink);border-radius:12px;padding:12px 16px;background:var(--card);flex:1 1 150px}
+.node b{display:block;font-size:16px}
+.node span{font-size:14px;color:var(--mut)}
+.node.hl{border-color:var(--sel2);background:var(--lil)}
+.arr{flex:none;width:28px;height:2px;background:var(--ink);position:relative}
+.arr::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:8px solid var(--ink);border-right:0}
+/* experience */
+.lil{background:var(--lil)}
+.exp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.job h3{font-size:22px;margin:0;line-height:1.3}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--mut);font-size:15px;margin:6px 0 18px}
+.meta span{white-space:nowrap}
+.layers{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.layers li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.layers li:last-child{border-bottom:0}
+.layers li::before{content:"";width:14px;height:14px;margin-top:5px;border:2px solid var(--sel2);border-radius:3px}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.chart h3{margin:0 0 4px;font-size:18px}
+.chart>p{margin:0 0 20px;color:var(--mut);font-size:14px}
+.rowb{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3em;gap:12px;align-items:center;margin-bottom:14px;font-size:15px}
+.rowb .tr{height:34px;background:var(--lil);border-radius:8px;overflow:hidden}
+.rowb .tr div{height:100%;border-radius:8px;background:#b8c1f8}
+.rowb.now .tr div{background:var(--sel)}
+.rowb b{text-align:right;font-variant-numeric:tabular-nums}
+.delta{font:700 clamp(48px,6vw,72px)/1 var(--disp);color:var(--coral);letter-spacing:-.03em;margin-top:8px}
+/* ecommerce */
+.screens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:8px 0 22px}
+.scr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.scr .vw{background:#fff;border:1px solid #e3e4ee;border-radius:8px;aspect-ratio:4/3;padding:10px;display:grid;gap:6px;align-content:start}
+.scr .vw i{display:block;height:7px;border-radius:4px;background:#d9dbe8}
+.scr .g{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.scr .g u,.scr .im{display:block;aspect-ratio:1;border-radius:5px;background:#eceaff}
+.scr .im{aspect-ratio:auto;height:46px;background:#ffe1da}
+.scr .bt{height:16px!important;background:var(--sel)!important;width:60%}
+.scr .ln{display:grid;grid-template-columns:22px 1fr 26px;gap:6px;align-items:center}
+.scr .ln u{display:block;height:22px;border-radius:5px;background:#eceaff}
+.scr b{display:block;font-size:15px;margin-top:10px}
+.scr span{font-size:13px;color:var(--mut)}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.sk h3{font-size:17px;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:9px;padding:6px 11px;font-size:15px;background:var(--bg)}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.edu .sk p{margin:0;color:var(--mut)}
+.edu .sk p+p{margin-top:8px}
+.badge{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;background:var(--sticky);color:#1d1a0b;padding:3px 10px;border-radius:5px}
+/* contact */
+.contact{background:var(--coral);color:#1a0b06}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.contact h2{font-size:clamp(34px,5vw,64px)}
+.contact p{margin:0;font-size:17px}
+.cl{display:grid;gap:10px}
+.cl>a,.cl>div{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:56px;padding:10px 18px;border-radius:12px;background:rgba(26,11,6,.1);text-decoration:none}
+.cl>a:hover{background:rgba(26,11,6,.18)}
+.cl span:first-child{font-size:14px}
+.cl strong{overflow-wrap:anywhere}
+.cl button{border:0;background:#1a0b06;color:#fff;border-radius:8px;min-height:36px;padding:0 12px;font-size:14px}
+.fine{font-size:13px;margin-top:40px;opacity:.75}
+/* motion */
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--sel),var(--coral));transform-origin:0 50%;transform:scaleX(0)}
+.hero{position:relative;overflow:hidden}
+.selbox{outline:0}
+.selbox::before{content:"";position:absolute;inset:0;border:2px solid var(--sel2);pointer-events:none;animation:draw 1s .95s cubic-bezier(.65,0,.25,1) backwards}
+@keyframes draw{0%{clip-path:inset(0 100% calc(100% - 2px) 0)}45%{clip-path:inset(0 0 calc(100% - 2px) 0)}100%{clip-path:inset(0 0 0 0)}}
+.selbox i{z-index:1;animation:pop .4s cubic-bezier(.3,1.6,.5,1) backwards}
+.selbox i:nth-of-type(1){animation-delay:1.85s}.selbox i:nth-of-type(2){animation-delay:1.92s}.selbox i:nth-of-type(3){animation-delay:1.99s}.selbox i:nth-of-type(4){animation-delay:2.06s}
+@keyframes pop{from{transform:scale(0)}}
+.w{display:inline-block;white-space:nowrap}
+h1 .ch{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*45ms + .2s)}
+@keyframes rise{from{opacity:0;transform:translateY(.55em) rotate(8deg);filter:blur(8px)}}
+.dim{animation:dimIn .5s 2s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes dimIn{from{opacity:0;transform:translate(-50%,12px)}}
+.cur.me{animation:fly 1.2s .4s cubic-bezier(.3,.7,.2,1) backwards}
+@keyframes fly{from{opacity:0;transform:translate(46vw,180px) rotate(-20deg)}70%{opacity:1}}
+.cur.me svg{transform-origin:2px 2px;animation:click .3s 1.6s}
+@keyframes click{50%{transform:scale(.75)}}
+.cur.you{right:12%;top:clamp(190px,24%,240px);bottom:auto;animation:drift 6s 2.4s ease-in-out infinite}
+.cur.you.follow{animation:none;left:0;top:0;right:auto;bottom:auto}
+.in{animation:up .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d,0s)}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.sticky.in{animation-name:slap}
+@keyframes slap{0%{opacity:0;transform:translateY(-60px) rotate(-14deg) scale(1.08)}60%{opacity:1;transform:translateY(4px) rotate(1.5deg) scale(1)}100%{transform:rotate(-1.6deg)}}
+.sticky{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.sticky:hover{transform:rotate(1.2deg) scale(1.03)}
+.tick{background:var(--sticky);color:#1d1a0b;overflow:hidden;border-block:2px solid #1d1a0b;padding:16px 0}
+.tick>div{display:flex;width:max-content;animation:tick 34s linear infinite}
+.tick:hover>div{animation-play-state:paused}
+.tick span{font:600 clamp(16px,2vw,22px)/1.2 var(--disp);padding-right:30px;white-space:nowrap;display:flex;gap:30px;align-items:center}
+.tick span::after{content:"";width:12px;height:12px;background:var(--sel);transform:rotate(45deg);flex:none}
+@keyframes tick{to{transform:translateX(-50%)}}
+.bld{position:relative}
+.blk.new{animation:blkIn .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes blkIn{from{opacity:0;transform:translateY(-20px) scale(.94)}}
+.ind{animation:pulse .7s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.35}}
+.cpanel .nl{background:rgba(255,90,60,.35);border-radius:3px;animation:nl 1.8s ease-out forwards}
+@keyframes nl{to{background:rgba(255,90,60,0)}}
+.ghost{position:absolute;left:0;top:0;z-index:5;pointer-events:none;display:flex;align-items:flex-start;gap:2px;opacity:0}
+.ghost .chip{position:absolute;left:24px;top:44px;background:#fff;border:2px solid var(--sel);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600;color:#11131f;white-space:nowrap;box-shadow:0 12px 22px -10px rgba(0,0,0,.35);opacity:0}
+.ghost b{font-size:12px;font-weight:600;color:#fff;background:var(--coral);padding:3px 9px;border-radius:0 8px 8px 8px;margin-top:16px;white-space:nowrap}
+.node{transition:border-color .3s,background .3s,box-shadow .3s,transform .45s cubic-bezier(.3,1.5,.5,1)}
+.node.act{border-color:var(--coral);transform:translateY(-6px);box-shadow:0 14px 26px -16px var(--coral)}
+.arr{background:linear-gradient(90deg,var(--coral) 50%,var(--ink) 50%);background-size:200% 100%;background-position:100% 0;transition:background-position .6s ease}
+.arr.act{background-position:0 0}
+.arr::after{transition:border-color .3s .4s}
+.arr.act::after{border-left-color:var(--coral)}
+.rowb .tr div{transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.btn,.share{transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.scr,.sk{transition:transform .35s ease}
+.ctaT .ch{display:inline-block}
+.ctaT.wait .ch{opacity:0}
+.ctaT.play .ch{animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*28ms)}
+@keyframes rv{from{opacity:0;transform:translateY(48px) scale(.97)}}
+@supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 5% cover 28%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.ctaT.wait .ch{opacity:1}}
+@media(max-width:1000px){.bld{grid-template-columns:170px minmax(0,1fr)}.cpanel{grid-column:1/-1}.cpanel pre{max-height:180px}}
+@media(max-width:900px){.hgrid,.case,.exp,.contact .wrap{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}.screens{grid-template-columns:repeat(2,minmax(0,1fr))}.file{display:none}}
+@media(max-width:640px){.bld{grid-template-columns:minmax(0,1fr)}.pal{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #e3e4ee}.pal h3,.hint{display:none}.pi{flex:none}.cv{padding:14px 10px}.edu{grid-template-columns:minmax(0,1fr)}.tabs{display:none}.share{margin-left:auto}.arr{display:none}.flow{display:grid;grid-template-columns:minmax(0,1fr)}.cur.you{top:auto;bottom:6px;right:4%}.selbox{margin-bottom:60px}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <a class="mark" href="#top" aria-label="Về đầu trang">BD</a>
+  <div class="file">Tống Bảo Duy <span>/ Portfolio 2026</span></div>
+  <nav class="tabs" aria-label="Mục lục"><a href="#demo">Demo</a><a href="#case">Case study</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#ecommerce">Dự án khác</a><a href="#ky-nang">Kỹ năng</a></nav>
+  <a class="share" href="#lien-he">Liên hệ</a>
+</div><div class="prog" id="prog"></div></div>
+
+<header class="band dots hero" id="top">
+<span class="cur you" id="you" aria-hidden="true"><svg width="18" height="22" viewBox="0 0 18 22"><path d="M1 1v17l5-5 4 8 3-1.5-4-8h7z" fill="#ff5a3c" stroke="#fff" stroke-width="1.5"/></svg><b>Bạn</b></span>
+<div class="wrap">
+  <div class="fl in">Trang chủ · Xin chào</div>
+  <div class="selbox" id="nameBox">
+    <i></i><i></i><i></i><i></i>
+    <span class="cur me"><svg width="18" height="22" viewBox="0 0 18 22"><path d="M1 1v17l5-5 4 8 3-1.5-4-8h7z" fill="#2b45f5" stroke="#fff" stroke-width="1.5"/></svg><b>Duy</b></span>
+    <h1>Tống Bảo Duy</h1>
+    <span class="dim" id="dim">UI/UX Designer</span>
+  </div>
+  <div class="hgrid">
+    <div>
+      <p class="role in" style="--d:.9s">UI/UX Designer &amp; Front-end Developer</p>
+      <p class="lead in" style="--d:1.02s">Mình thiết kế sản phẩm số lấy người dùng làm trung tâm, từ nghiên cứu hành trình người dùng, wireframe, prototype đến lúc bàn giao cho Dev. Vì biết lập trình web, mình thiết kế những giao diện vừa đẹp vừa dựng được.</p>
+      <div class="btns in" style="--d:1.14s"><a class="btn p" href="#demo">Thử bản demo</a><a class="btn" href="#case">Xem case study</a></div>
+    </div>
+    <div>
+      <div class="sticky in" style="--d:1.3s"><p>Đang tìm vị trí chính thức: UI/UX Designer hoặc Front-end Developer.</p><small>TP. Hồ Chí Minh · Sẵn sàng đi làm ngay</small></div>
+      <div class="insp in" style="--d:1.5s"><header><span>Thông số</span><span>Duy</span></header><dl>
+        <dt>Tỷ lệ giữ chân người dùng</dt><dd class="big" data-count="25" data-pre="+" data-suf="%">+25%</dd>
+        <dt>Mốc thiết kế đúng hạn</dt><dd class="big" data-count="100" data-suf="%">100%</dd>
+        <dt>Đại học Greenwich, CNTT</dt><dd>2021 – 2026</dd>
+        <dt>Google UX Design Certificate</dt><dd>Đang học</dd>
+      </dl></div>
+    </div>
+  </div>
+</div></header>
+
+<div class="tick" aria-hidden="true"><div id="tk"></div></div>
+
+<section class="band demo" id="demo"><div class="wrap">
+  <div class="fl">Frame · Demo tương tác</div>
+  <h2>Đừng chỉ xem ảnh, hãy thử dự án mình đã thiết kế</h2>
+  <p class="sub">Bản mô phỏng thu nhỏ của nền tảng Landing Page no-code. Kéo khối vào trang, đổi thứ tự, xem trước trên desktop và mobile, rồi xem mã HTML được xuất ra theo thời gian thực.</p>
+  <div class="bld">
+    <div class="btop">
+      <span class="nm">Landing Page · Bản nháp</span>
+      <div class="seg" role="group" aria-label="Thiết bị xem trước"><button type="button" id="dDesk" aria-pressed="true">Desktop</button><button type="button" id="dMob" aria-pressed="false">Mobile</button></div>
+      <button type="button" class="tb" id="undo">Hoàn tác</button>
+      <button type="button" class="tb" id="reset">Đặt lại</button>
+      <span class="binfo" id="binfo"></span>
+    </div>
+    <div class="pal" id="pal"><h3>Khối</h3></div>
+    <div class="cv"><div class="page" id="page"></div></div>
+    <div class="cpanel"><h3>Mã xuất ra (design-to-code)</h3><pre id="code"></pre><button type="button" class="tb" id="copyCode">Sao chép mã</button></div>
+  </div>
+  <p class="note">Mẹo: bấm một khối để chọn, rồi dùng nút ↑ ↓ ✕ hoặc phím Delete. Trên điện thoại, chạm vào khối bên trái để thêm.</p>
+</div></section>
+
+<section class="band" id="case"><div class="wrap">
+  <div class="fl">Case study · 06/2026 – 09/2026</div>
+  <h2>Nền tảng thiết kế Landing Page no-code</h2>
+  <p class="sub">Giúp người không biết lập trình tự dựng landing page bằng kéo-thả, xem trước thời gian thực và quản lý giao diện mẫu.</p>
+  <div class="case">
+    <div>
+      <div class="cmp">
+        <div id="wf"></div><div id="ui"></div>
+        <span class="lb l">Wireframe</span><span class="lb r">UI hoàn thiện</span>
+        <div class="knob" id="knob"></div>
+        <input type="range" id="cmpR" min="0" max="100" value="46" aria-label="So sánh wireframe và giao diện hoàn thiện">
+      </div>
+      <p class="cap">Kéo thanh trượt để xem màn hình trình dựng đi từ wireframe đến giao diện hoàn thiện (hình vẽ lại để minh hoạ).</p>
+    </div>
+    <div class="facts">
+      <div><h3>Vai trò</h3><p>UI/UX Designer, phụ trách trải nghiệm và hệ thống giao diện của toàn bộ nền tảng.</p></div>
+      <div><h3>Mình đã làm</h3><p>Nghiên cứu luồng người dùng (User Flow), phác thảo wireframe và thiết kế hệ thống UI trực quan cho các tính năng kéo-thả, xem trước realtime và thư viện mẫu.</p></div>
+      <div><h3>Kết quả</h3><p>Hoàn thành 100% các mốc công việc thiết kế đúng thời hạn cam kết.</p></div>
+      <div class="tags"><span class="tag">Figma</span><span class="tag">Stitch AI</span><span class="tag">Gemini</span><span class="tag">Draw.io</span></div>
+    </div>
+  </div>
+  <div class="flow" aria-label="Quy trình thiết kế">
+    <div class="node"><b>Nghiên cứu</b><span>Hiểu người dùng và mục tiêu</span></div><span class="arr"></span>
+    <div class="node"><b>User Flow</b><span>Vẽ luồng trên Draw.io</span></div><span class="arr"></span>
+    <div class="node"><b>Wireframe</b><span>Chốt bố cục, cấu trúc</span></div><span class="arr"></span>
+    <div class="node hl"><b>UI &amp; Prototype</b><span>Figma, motion, tương tác</span></div><span class="arr"></span>
+    <div class="node"><b>Bàn giao</b><span>Design-to-code với Stitch AI</span></div>
+  </div>
+</div></section>
+
+<section class="band lil" id="kinh-nghiem"><div class="wrap">
+  <div class="fl">Kinh nghiệm</div>
+  <div class="exp">
+    <div class="job">
+      <h2>UI/UX Designer tại Công ty TNHH Giải pháp và Công nghệ Amazing</h2>
+      <div class="meta"><span>06/2026 – 08/2026</span><span>Website, nền tảng desktop</span></div>
+      <ul class="layers">
+        <li>Thiết kế giao diện website hiện đại, tối ưu trải nghiệm người dùng trên desktop.</li>
+        <li>Nghiên cứu UX, phân tích hành trình người dùng (User Journey) để cải thiện các điểm chạm.</li>
+        <li>Xây dựng wireframe, prototype tương tác và phối hợp chặt với đội Dev để sản phẩm đúng như thiết kế.</li>
+        <li>Ứng dụng motion UI và animation để tăng tính trực quan và mức độ tương tác.</li>
+        <li>Kết hợp Figma và Stitch AI để rút ngắn quy trình chuyển thiết kế thành mã nguồn.</li>
+      </ul>
+    </div>
+    <div class="chart">
+      <h3>Tỷ lệ giữ chân người dùng tăng sau khi tối ưu User Journey</h3>
+      <p>Chỉ số tương đối, trước khi cải thiện = 100</p>
+      <div class="rowb"><span>Trước</span><div class="tr"><div style="width:80%" data-w="80%"></div></div><b>100</b></div>
+      <div class="rowb now"><span>Sau</span><div class="tr"><div style="width:100%" data-w="100%"></div></div><b>125</b></div>
+      <div class="delta" data-count="25" data-pre="+" data-suf="%">+25%</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="ecommerce"><div class="wrap">
+  <div class="fl">Dự án học thuật · Làm việc nhóm</div>
+  <h2>Website thương mại điện tử</h2>
+  <p class="sub">Phát triển giao diện và chức năng cho một cửa hàng trực tuyến hoàn chỉnh, từ duyệt sản phẩm đến thanh toán, kèm trang quản lý sản phẩm (CRUD).</p>
+  <div class="screens">
+    <div class="scr"><div class="vw"><i style="width:40%"></i><div class="g"><u></u><u></u><u></u><u></u><u></u><u></u></div></div><b>Danh sách sản phẩm</b><span>Duyệt và lọc</span></div>
+    <div class="scr"><div class="vw"><span class="im"></span><i style="width:70%"></i><i style="width:45%"></i><i class="bt"></i></div><b>Chi tiết sản phẩm</b><span>Thêm vào giỏ hàng</span></div>
+    <div class="scr"><div class="vw"><div class="ln"><u></u><i></i><i></i></div><div class="ln"><u></u><i></i><i></i></div><div class="ln"><u></u><i></i><i></i></div></div><b>Giỏ hàng</b><span>Cập nhật số lượng</span></div>
+    <div class="scr"><div class="vw"><i style="width:50%"></i><i></i><i></i><i style="width:80%"></i><i class="bt"></i></div><b>Thanh toán</b><span>Quy trình đặt hàng</span></div>
+  </div>
+  <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">MySQL</span></div>
+</div></section>
+
+<section class="band lil" id="ky-nang"><div class="wrap">
+  <div class="fl">Thư viện thành phần</div>
+  <h2>Kỹ năng và học vấn</h2>
+  <div class="skills" style="margin-top:28px">
+    <div class="sk"><h3>Công cụ &amp; công nghệ</h3><div class="chips"><span class="chip">Figma</span><span class="chip">Stitch AI</span><span class="chip">Draw.io</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">Git/GitHub</span></div></div>
+    <div class="sk"><h3>Nghiệp vụ thiết kế</h3><div class="chips"><span class="chip">UX Research</span><span class="chip">User Journey</span><span class="chip">Wireframing</span><span class="chip">Prototyping</span><span class="chip">Responsive Web</span><span class="chip">Motion UI</span></div></div>
+    <div class="sk"><h3>Kỹ năng mềm &amp; ngoại ngữ</h3><div class="chips"><span class="chip">Làm việc nhóm đa bộ phận</span><span class="chip">Trình bày ý tưởng</span><span class="chip">Quản lý thời gian</span><span class="chip">Tiếng Anh chuyên ngành</span></div></div>
+  </div>
+  <div class="edu">
+    <div class="sk"><h3>Đại học Greenwich</h3><p>Cử nhân Công nghệ Thông tin · 2021 – 2026</p><p>Môn tiêu biểu: Lập trình Web, Thiết kế giao diện người dùng, Phát triển ứng dụng Web, Thiết kế Web.</p></div>
+    <div class="sk"><h3>Google UX Design Professional Certificate</h3><p>Coursera · 09/2026 – 12/2026</p><span class="badge">Đang hoàn thành</span></div>
+  </div>
+</div></section>
+
+<footer class="band contact" id="lien-he"><div class="wrap">
+  <div><h2 class="ctaT" id="ctaT">Cùng làm sản phẩm dễ dùng hơn?</h2><p>Mình rất vui được trao đổi về vị trí UI/UX Designer hoặc Front-end Developer tại đội của bạn.</p></div>
+  <div class="cl">
+    <div><span>Email</span><strong>baody613@gmail.com</strong><button type="button" id="copyMail">Sao chép</button></div>
+    <a href="tel:0835876213"><span>Điện thoại</span><strong>0835 876 213</strong></a>
+    <a href="https://facebook.com/DyBao.613"><span>Facebook</span><strong>facebook.com/DyBao.613</strong></a>
+    <div><span>Khu vực</span><strong>Gò Vấp, TP. Hồ Chí Minh</strong></div>
+  </div>
+</div>
+<div class="wrap"><p class="fine">Hình minh hoạ và bản demo được dựng lại theo mô tả dự án, không phải ảnh chụp sản phẩm gốc.</p></div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE=matchMedia('(pointer: fine)').matches;
+const HasIO='IntersectionObserver' in window;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const tween=(dur,fn,done)=>{let t0=null;const f=ts=>{if(t0===null)t0=ts;const p=Math.min((ts-t0)/dur,1);fn(1-(1-p)**3);if(p<1)requestAnimationFrame(f);else if(done)done();};requestAnimationFrame(f);};
+const io=(els,fn,opt)=>{if(!HasIO){els.forEach(fn);return;}const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);fn(e.target);}}),opt||{threshold:.4});els.forEach(el=>o.observe(el));};
+const split=el=>{const txt=el.textContent.normalize('NFC').trim();let i=0;el.setAttribute('aria-label',txt);el.innerHTML=txt.split(/\s+/).map(w=>`<span class="w" aria-hidden="true">${Array.from(w).map(c=>`<span class="ch" style="--i:${i++}">${esc(c)}</span>`).join('')}</span>`).join(' ');};
+split(document.querySelector('h1'));
+
+/* live dimension pill on the name: counts up after the selection box is drawn */
+const nb=$('#nameBox'),dim=$('#dim');
+const size=()=>{const r=nb.getBoundingClientRect();return[Math.round(r.width),Math.round(r.height)];};
+let dimReady=RM;
+const roName=new ResizeObserver(()=>{if(dimReady){const[w,h]=size();dim.textContent=`${w} × ${h}`;}});
+roName.observe(nb);
+if(!RM)setTimeout(()=>{const[w,h]=size();tween(800,p=>{dim.textContent=`${Math.round(w*p)} × ${Math.round(h*p)}`;},()=>{dimReady=true;const[w2,h2]=size();dim.textContent=`${w2} × ${h2}`;});},2000);
+
+/* builder */
+const CAT={
+ hero:{n:'Hero',tag:'hero',h:'<div class="b-hero"><div><i class="t1"></i><i class="t2"></i><i class="cta"></i></div><div class="pic"></div></div>'},
+ feat:{n:'Tính năng',tag:'features',h:'<div class="b-feat">'+'<div><i class="ic"></i><i></i><i class="l2"></i></div>'.repeat(3)+'</div>'},
+ price:{n:'Bảng giá',tag:'pricing',h:'<div class="b-price">'+[0,1,2].map(i=>`<div class="${i===1?'hot':''}"><i style="width:60%"></i><b></b><i></i><i style="width:70%"></i><div class="bx"></div></div>`).join('')+'</div>'},
+ form:{n:'Form đăng ký',tag:'signup-form',h:'<div class="b-form"><i class="l1"></i><div class="row"><span></span><span></span><em></em></div></div>'},
+ foot:{n:'Footer',tag:'footer',h:'<div class="b-foot">'+'<div><i style="width:50%"></i><i></i><i style="width:70%"></i></div>'.repeat(3)+'</div>'}
+};
+let uid=0;
+const mk=t=>({id:++uid,t});
+const start=()=>{const b=[mk('hero'),mk('feat'),mk('price')];return{blocks:b,sel:b[1].id};};
+let st=start(),hist=[],mobile=false,drag=null;
+const pal=$('#pal'),page=$('#page'),code=$('#code'),info=$('#binfo'),undoB=$('#undo');
+pal.insertAdjacentHTML('beforeend',Object.entries(CAT).map(([k,v])=>`<button class="pi" type="button" draggable="true" data-t="${k}"><span class="sw sw-${k}"></span>${esc(v.n)}</button>`).join('')+'<p class="hint">Kéo vào trang hoặc bấm để thêm</p>');
+const save=()=>{hist.push(JSON.stringify(st));if(hist.length>50)hist.shift();};
+const ind=document.createElement('div');ind.className='ind';
+let fresh=null;
+function render(){
+  const first=new Map();
+  if(!RM)page.querySelectorAll('.blk').forEach(e=>first.set(e.dataset.id,e.getBoundingClientRect().top));
+  draw();
+  fresh=null;
+  if(RM)return;
+  page.querySelectorAll('.blk').forEach(e=>{const f=first.get(e.dataset.id);if(f==null)return;const d=f-e.getBoundingClientRect().top;if(Math.abs(d)>1)e.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});});
+}
+function draw(){
+  page.classList.toggle('m',mobile);
+  page.innerHTML=st.blocks.length?st.blocks.map(b=>{const on=b.id===st.sel;return `<div class="blk${on?' on':''}${b.id===fresh?' new':''}" data-id="${b.id}" draggable="true" tabindex="0" role="button" aria-label="Khối ${esc(CAT[b.t].n)}"><span class="bl">${esc(CAT[b.t].n)}</span>${CAT[b.t].h}${on?'<span class="ops"><button type="button" data-op="up" aria-label="Đưa lên">↑</button><button type="button" data-op="down" aria-label="Đưa xuống">↓</button><button type="button" data-op="del" aria-label="Xoá khối">✕</button></span>':''}</div>`;}).join(''):'<div class="empty">Kéo một khối vào đây, hoặc bấm vào khối bên trái</div>';
+  code.innerHTML=esc('<main>')+'\n'+st.blocks.map(b=>{const l=esc(`  <section class="${CAT[b.t].tag}">…</section>`);return b.id===fresh?`<span class="nl">${l}</span>`:l;}).join('\n')+(st.blocks.length?'\n':'')+esc('</main>');
+  info.textContent=`${st.blocks.length} khối · ${mobile?'375 px':'1440 px'}`;
+  undoB.disabled=!hist.length;
+}
+function add(t,at){
+  save();const b=mk(t);
+  if(at==null){const i=st.blocks.findIndex(x=>x.id===st.sel);at=i<0?st.blocks.length:i+1;}
+  st.blocks.splice(at,0,b);st.sel=b.id;fresh=b.id;render();
+}
+function op(o,id){
+  const i=st.blocks.findIndex(x=>x.id===id);if(i<0)return;
+  if(o==='del'){
+    const go=()=>{const k=st.blocks.findIndex(x=>x.id===id);if(k<0)return;save();st.blocks.splice(k,1);st.sel=(st.blocks[k]||st.blocks[k-1]||{}).id;render();};
+    const el=page.querySelector(`[data-id="${id}"]`);
+    if(el&&!RM&&!el.dataset.out){el.dataset.out='1';el.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.9) translateX(30px)'}],{duration:220,easing:'ease-in',fill:'forwards'}).finished.then(go,go);}
+    else if(!el||!el.dataset.out)go();
+    return;
+  }
+  const j=o==='up'?i-1:i+1;if(j<0||j>=st.blocks.length)return;
+  save();const a=st.blocks;[a[i],a[j]]=[a[j],a[i]];render();
+  const el=page.querySelector(`[data-id="${id}"] [data-op="${o}"]`);if(el)el.focus();
+}
+pal.addEventListener('click',e=>{const p=e.target.closest('.pi');if(p)add(p.dataset.t);});
+page.addEventListener('click',e=>{
+  const bk=e.target.closest('.blk');if(!bk)return;const id=+bk.dataset.id;
+  const o=e.target.closest('[data-op]');
+  if(o){op(o.dataset.op,id);return;}
+  if(st.sel!==id){st.sel=id;render();const n=page.querySelector(`[data-id="${id}"]`);if(n)n.focus();}
+});
+page.addEventListener('keydown',e=>{
+  const bk=e.target.closest('.blk');if(!bk||e.target.closest('[data-op]'))return;const id=+bk.dataset.id;
+  if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();op('del',id);}
+  else if(e.key==='Enter'||e.key===' '){e.preventDefault();st.sel=id;render();const n=page.querySelector(`[data-id="${id}"]`);if(n)n.focus();}
+});
+const idxAt=y=>{const els=[...page.querySelectorAll('.blk')];const i=els.findIndex(el=>{const r=el.getBoundingClientRect();return y<r.top+r.height/2;});return i<0?els.length:i;};
+document.addEventListener('dragstart',e=>{
+  const p=e.target.closest&&e.target.closest('.pi,.blk');if(!p)return;
+  drag=p.classList.contains('pi')?{t:p.dataset.t}:{id:+p.dataset.id};
+  e.dataTransfer.effectAllowed='copyMove';e.dataTransfer.setData('text/plain',p.textContent||'khối');
+});
+document.addEventListener('dragend',()=>{drag=null;ind.remove();});
+page.addEventListener('dragover',e=>{
+  if(!drag)return;e.preventDefault();
+  const i=idxAt(e.clientY),els=page.querySelectorAll('.blk');
+  if(els[i])page.insertBefore(ind,els[i]);else page.appendChild(ind);
+});
+page.addEventListener('dragleave',e=>{if(!page.contains(e.relatedTarget))ind.remove();});
+page.addEventListener('drop',e=>{
+  e.preventDefault();if(!drag)return;ind.remove();let i=idxAt(e.clientY);
+  if(drag.t){add(drag.t,i);}
+  else{const from=st.blocks.findIndex(x=>x.id===drag.id);if(from>-1){save();const b=st.blocks.splice(from,1)[0];if(from<i)i--;st.blocks.splice(i,0,b);st.sel=b.id;render();}}
+  drag=null;
+});
+const setDev=m=>{mobile=m;$('#dDesk').setAttribute('aria-pressed',String(!m));$('#dMob').setAttribute('aria-pressed',String(m));render();};
+$('#dDesk').addEventListener('click',()=>setDev(false));
+$('#dMob').addEventListener('click',()=>setDev(true));
+undoB.addEventListener('click',()=>{const s=hist.pop();if(s){st=JSON.parse(s);render();}});
+$('#reset').addEventListener('click',()=>{save();st=start();render();});
+const copy=(btn,text,done)=>{const old=btn.textContent;const back=()=>setTimeout(()=>{btn.textContent=old;},1600);
+  try{navigator.clipboard.writeText(text).then(()=>{btn.textContent=done;back();},()=>{btn.textContent='Chưa sao chép được';back();});}catch(err){btn.textContent='Chưa sao chép được';back();}};
+$('#copyCode').addEventListener('click',e=>copy(e.currentTarget,code.textContent,'Đã sao chép'));
+$('#copyMail').addEventListener('click',e=>copy(e.currentTarget,'baody613@gmail.com','Đã sao chép'));
+render();
+
+/* wireframe vs UI comparison */
+const S='#2b45f5';
+const IT=[
+ ['r',0,0,600,380,'#ffffff',0],
+ ['r',0,0,600,40,'#f1f2f8',0],
+ ['b',16,14,70,12,'#11131f'],
+ ['r',500,10,84,20,S,6],
+ ['r',0,40,130,340,'#f7f7fc',0],
+ ...[0,1,2,3,4].flatMap(i=>[['r',12,56+i*46,106,36,'#ffffff',8],['r',20,64+i*46,20,20,['#ffb199','#eceaff','#ffffff','#ffd84d','#11131f'][i],4],['b',48,70+i*46,54,8,'#9ea3c4']]),
+ ['r',130,40,470,340,'#e9eaf3',0],
+ ['r',150,58,430,304,'#ffffff',10],
+ ['i',166,74,398,110,'url(#hgc)',10],
+ ['b',184,98,150,12,'#ffffff'],['b',184,118,110,12,'#ffffff'],
+ ['r',184,146,70,22,'#11131f',6],
+ ['i',430,92,116,74,'rgba(255,255,255,.8)',8],
+ ...[0,1,2].map(i=>['i',166+i*136,198,126,72,'#eceaff',8]),
+ ['d',166,284,398,62,S,10]
+];
+const svg=ui=>{
+  const out=IT.map(([k,x,y,w,h,f,r])=>{
+    if(k==='b')return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="${ui?f:'#d3d4dc'}"/>`;
+    if(k==='d')return ui?`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#f3f4ff" stroke="${S}" stroke-width="2" stroke-dasharray="6 5"/><text x="${x+w/2}" y="${y+h/2+4}" font-size="12" font-weight="600" text-anchor="middle" fill="${S}" font-family="Be Vietnam Pro,sans-serif">Thả khối vào đây</text>`:`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#fff" stroke="#9a9caa" stroke-width="1.5" stroke-dasharray="6 5"/>`;
+    if(k==='i'&&!ui)return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#f4f4f6" stroke="#9a9caa" stroke-width="1.5"/><path d="M${x} ${y}L${x+w} ${y+h}M${x+w} ${y}L${x} ${y+h}" stroke="#c4c5cf" stroke-width="1.2"/>`;
+    return ui?`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`:`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#fff" stroke="#9a9caa" stroke-width="1.5"/>`;
+  }).join('');
+  return `<svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${ui?'<defs><linearGradient id="hgc" x1="0" x2="1"><stop offset="0" stop-color="#ffb199"/><stop offset="1" stop-color="#ff5a3c"/></linearGradient></defs>':''}${out}</svg>`;
+};
+$('#wf').innerHTML=svg(false);$('#ui').innerHTML=svg(true);
+const rg=$('#cmpR'),uiL=$('#ui'),kn=$('#knob');
+const upd=()=>{const v=rg.value;uiL.style.clipPath=`inset(0 0 0 ${v}%)`;kn.style.left=v+'%';};
+rg.addEventListener('input',upd);upd();
+
+/* ---------- motion ---------- */
+/* ticker of tools */
+const TK=['Figma','Stitch AI','UX Research','User Journey','Wireframing','Prototyping','Motion UI','Responsive Web','HTML5 · CSS3 · JavaScript','Draw.io','Git/GitHub'];
+const tkH=TK.map(t=>`<span>${esc(t)}</span>`).join('');
+$('#tk').innerHTML=tkH+tkH;
+
+/* scroll progress line under the toolbar */
+const prog=$('#prog');
+const onS=()=>{const h=document.documentElement;const p=h.scrollTop/((h.scrollHeight-h.clientHeight)||1);prog.style.transform=`scaleX(${Math.min(Math.max(p,0),1)})`;};
+addEventListener('scroll',onS,{passive:true});onS();
+
+/* scroll-driven reveal (only where the browser supports view timelines) */
+document.querySelectorAll('section .fl, section h2, section .sub, .bld, .cmp, .facts, .flow, .layers, .chart, .screens, .skills, .edu, .cl, .note').forEach(e=>e.classList.add('rv'));
+
+/* "Bạn" cursor follows the visitor's mouse with a soft lag; dot grid drifts with it */
+const hero=$('#top'),you=$('#you');
+if(!RM&&FINE){
+  let fx=0,fy=0,tx=0,ty=0,following=false,raf=0;
+  const loop=()=>{fx+=(tx-fx)*.12;fy+=(ty-fy)*.12;you.style.transform=`translate(${fx}px,${fy}px)`;raf=Math.abs(tx-fx)+Math.abs(ty-fy)>.5?requestAnimationFrame(loop):0;};
+  hero.addEventListener('pointermove',e=>{
+    const r=hero.getBoundingClientRect();tx=e.clientX-r.left+24;ty=e.clientY-r.top+28;
+    if(!following){following=true;const yr=you.getBoundingClientRect();fx=yr.left-r.left;fy=yr.top-r.top;you.classList.add('follow');}
+    hero.style.backgroundPosition=`${(e.clientX/innerWidth-.5)*-18}px ${(e.clientY/innerHeight-.5)*-18}px`;
+    if(!raf)raf=requestAnimationFrame(loop);
+  });
+}
+
+/* counters and growing bars */
+const cnt=[...document.querySelectorAll('[data-count]')];
+if(!RM&&HasIO){
+  cnt.forEach(el=>{el.textContent=(el.dataset.pre||'')+'0'+(el.dataset.suf||'');});
+  io(cnt,el=>{const n=+el.dataset.count,pre=el.dataset.pre||'',suf=el.dataset.suf||'';setTimeout(()=>tween(1400,p=>{el.textContent=pre+Math.round(n*p)+suf;}),el.closest('#top')?1600:150);},{threshold:.5});
+  const bars=[...document.querySelectorAll('[data-w]')];
+  bars.forEach(b=>{b.style.width='0';});
+  io(bars,b=>{setTimeout(()=>{b.style.width=b.dataset.w;},b.closest('.now')?250:0);},{threshold:.6});
+}
+
+/* process flow: a token travels from step to step while the flow is on screen */
+const nodes=[...document.querySelectorAll('.flow .node')],arrs=[...document.querySelectorAll('.flow .arr')];
+if(!RM&&HasIO){
+  let fi=-1,ft=null;
+  const stepFlow=()=>{fi=(fi+1)%nodes.length;nodes.forEach((n,k)=>n.classList.toggle('act',k===fi));arrs.forEach((a,k)=>a.classList.toggle('act',k<fi));};
+  const flowObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!ft){stepFlow();ft=setInterval(stepFlow,1200);}else if(!e.isIntersecting&&ft){clearInterval(ft);ft=null;}}),{threshold:.3});
+  flowObs.observe($('.flow'));
+}
+
+/* comparison slider sweeps once to show it can be dragged */
+let swept=false;
+rg.addEventListener('pointerdown',()=>{swept=true;});
+rg.addEventListener('keydown',()=>{swept=true;});
+if(!RM)io([rg.parentElement],()=>{setTimeout(()=>{if(swept)return;const K=[46,6,94,46],D=2800;let t0=null;const f=ts=>{if(swept)return;if(t0===null)t0=ts;const p=Math.min((ts-t0)/D,1),seg=p*3,k=Math.min(Math.floor(seg),2),lp=seg-k,e=lp<.5?2*lp*lp:1-((-2*lp+2)**2)/2;rg.value=K[k]+(K[k+1]-K[k])*e;upd();if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);},400);},{threshold:.6});
+
+/* demo plays itself once: a ghost cursor drags "Form đăng ký" into the page, then hands over */
+const bld=$('.bld');let touched=false;
+bld.addEventListener('pointerdown',()=>{touched=true;},true);
+bld.addEventListener('keydown',()=>{touched=true;},true);
+const ghostRun=async()=>{
+  if(touched||RM)return;
+  const item=pal.querySelector('[data-t="form"]');if(!item)return;
+  if(item.offsetLeft+item.offsetWidth>pal.scrollLeft+pal.clientWidth)pal.scrollLeft=item.offsetLeft-20;
+  await wait(60);
+  const B=bld.getBoundingClientRect(),I=item.getBoundingClientRect(),P=page.getBoundingClientRect();
+  const lastB=page.querySelector('.blk:last-of-type');const L=lastB?lastB.getBoundingClientRect():P;
+  const g=document.createElement('div');g.className='ghost';
+  g.innerHTML='<svg width="18" height="22" viewBox="0 0 18 22"><path d="M1 1v17l5-5 4 8 3-1.5-4-8h7z" fill="#ff5a3c" stroke="#fff" stroke-width="1.5"/></svg><span class="chip">Form đăng ký</span><b>Demo</b>';
+  bld.appendChild(g);
+  const sx=B.width-90,sy=24,ix=I.left-B.left+I.width*.55,iy=I.top-B.top+I.height*.5;
+  const tx=P.left-B.left+P.width*.45,ty=Math.min(L.bottom-B.top+10,B.height-60);
+  const mv=(x0,y0,x1,y1,d)=>g.animate([{transform:`translate(${x0}px,${y0}px)`},{transform:`translate(${x1}px,${y1}px)`}],{duration:d,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'}).finished;
+  const chip=g.querySelector('.chip'),lab=g.querySelector('b');
+  const stop=()=>{g.remove();ind.remove();};
+  try{
+    g.animate([{opacity:0},{opacity:1}],{duration:300,fill:'forwards'});
+    await mv(sx,sy,ix,iy,1000);if(touched)return stop();
+    item.animate([{transform:'scale(1)'},{transform:'scale(.92)'},{transform:'scale(1)'}],{duration:300});
+    chip.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'scale(1)'}],{duration:260,fill:'forwards',easing:'cubic-bezier(.3,1.6,.5,1)'});
+    await wait(320);if(touched)return stop();
+    page.appendChild(ind);
+    await mv(ix,iy,tx,ty,1200);ind.remove();if(touched)return stop();
+    add('form',st.blocks.length);
+    chip.animate([{opacity:1},{opacity:0,transform:'scale(.6)'}],{duration:200,fill:'forwards'});
+    lab.textContent='Đến lượt bạn!';
+    lab.animate([{transform:'scale(.6)'},{transform:'scale(1)'}],{duration:350,easing:'cubic-bezier(.3,1.6,.5,1)'});
+    await wait(1800);
+    await g.animate([{opacity:1},{opacity:0}],{duration:450,fill:'forwards'}).finished;
+  }catch(err){}
+  stop();
+};
+io([bld],()=>{setTimeout(ghostRun,500);},{threshold:.45});
+
+/* magnetic buttons and tilting cards (mouse only) */
+if(!RM&&FINE){
+  document.querySelectorAll('.btn,.share').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`;});
+    b.addEventListener('pointerleave',()=>{b.style.transform='';});
+  });
+  document.querySelectorAll('.scr,.sk').forEach(c=>{
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`;});
+    c.addEventListener('pointerleave',()=>{c.style.transform='';});
+  });
+}
+
+/* closing headline rises letter by letter when it comes into view */
+const ct=$('#ctaT');split(ct);
+if(!RM&&HasIO&&ct.getBoundingClientRect().top>innerHeight){ct.classList.add('wait');io([ct],el=>{el.classList.remove('wait');el.classList.add('play');},{threshold:.3});}
+}
+</script>
+</body>
+</html>
