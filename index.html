@@ -325,8 +325,8 @@ h1 .ch{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backward
 @keyframes islOpen{from{opacity:0;transform:scale(.6,.3)}}
 @media(min-width:641px){
 .isl{position:fixed;top:72px;left:50%;transform:translateX(-50%);pointer-events:none}
-.isl-pill{opacity:0;transform:translateY(-10px) scale(.6)}
-.isl.note .isl-pill{opacity:1;transform:none}
+.isl-pill{opacity:0;visibility:hidden;transform:translateY(-10px) scale(.6);transition:opacity .3s,transform .45s cubic-bezier(.3,1.4,.5,1),visibility 0s .45s}
+.isl.note .isl-pill{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .45s cubic-bezier(.3,1.4,.5,1),visibility 0s}
 .isl-chev,.isl-menu{display:none!important}}
 @media(max-width:640px){.isl{margin:0 auto}.isl-pill{max-width:calc(100vw - 200px)}.share{margin-left:0}}
 /* hiệu ứng nhỏ khi tương tác */
