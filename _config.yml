@@ -1,0 +1,17 @@
+# Cấu hình GitHub Pages (Jekyll) cho tongbaody.github.io
+title: Tống Bảo Duy
+description: Portfolio UI/UX Designer & Front-end Developer tại TP. Hồ Chí Minh – case study, demo tương tác và dự án web.
+url: "https://tongbaody.github.io"
+lang: vi_VN
+author: Tống Bảo Duy
+image: /assets/og-image.png
+social:
+  name: Tống Bảo Duy
+  links:
+    - https://facebook.com/DyBao.613
+plugins:
+  - jekyll-seo-tag
+exclude:
+  - formeasy
+  - lighthouse-budget.json
+  - README.md

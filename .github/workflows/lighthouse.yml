@@ -1,0 +1,20 @@
+# Đo tốc độ trang bằng Lighthouse sau mỗi lần GitHub Pages triển khai xong (hoặc bấm chạy tay).
+name: Lighthouse
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment", "pages build and deployment"]
+    types: [completed]
+  workflow_dispatch:
+jobs:
+  lighthouse:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://tongbaody.github.io/
+          budgetPath: ./lighthouse-budget.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true

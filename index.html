@@ -1,11 +1,16 @@
+---
+# Front matter rỗng để GitHub Pages (Jekyll) chèn thẻ SEO (jekyll-seo-tag)
+---
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tống Bảo Duy</title>
+{% seo title=false %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE  a designer's portfolio that feels like opening his working file: playful, precise, product-grade
@@ -263,13 +268,31 @@ h1 .ch{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backward
 @media(max-width:1000px){.bld{grid-template-columns:170px minmax(0,1fr)}.cpanel{grid-column:1/-1}.cpanel pre{max-height:180px}}
 @media(max-width:900px){.hgrid,.case,.exp,.contact .wrap{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}.screens{grid-template-columns:repeat(2,minmax(0,1fr))}.file{display:none}}
 @media(max-width:640px){.bld{grid-template-columns:minmax(0,1fr)}.pal{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #e3e4ee}.pal h3,.hint{display:none}.pi{flex:none}.cv{padding:14px 10px}.edu{grid-template-columns:minmax(0,1fr)}.tabs{display:none}.share{margin-left:auto}.arr{display:none}.flow{display:grid;grid-template-columns:minmax(0,1fr)}.cur.you{top:auto;bottom:6px;right:4%}.selbox{margin-bottom:60px}}
+/* DyLg – dự án thiết kế lại */
+.wip{display:inline-flex;gap:9px;align-items:center;background:var(--sticky);color:#1d1a0b;font-weight:600;font-size:14px;padding:8px 14px;border-radius:4px 4px 12px 4px;margin:0 0 18px}
+.wip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral);flex:none}
+.dlinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 28px}
+.dl{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none}
+.dl b{font-size:17px}.dl span{color:var(--mut);font-size:15px}.dl em{font-style:normal;color:var(--sel2);font-weight:600;font-size:14px;margin-top:6px}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin:0 0 22px}
+.gal figure{margin:0}.gal a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.gal img{display:block;width:100%;height:auto}.gal figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+@media(max-width:720px){.dlinks{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* form liên hệ (FormEasy) */
+.cf{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.cf label{display:grid;gap:4px;font-size:14px}.cf .full{grid-column:1/-1}
+.cf input,.cf textarea{font:inherit;font-size:16px;color:#1a0b06;background:rgba(255,255,255,.55);border:1px solid rgba(26,11,6,.3);border-radius:10px;min-height:48px;padding:10px 14px}
+.cf textarea{min-height:110px;resize:vertical}
+.cf button{justify-self:start;border:0;background:#1a0b06;color:#fff;border-radius:10px;min-height:48px;padding:0 22px;font-weight:600}
+.cf .st{grid-column:1/-1;margin:0;font-size:15px;min-height:1.5em}
+@media(max-width:600px){.cf{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <div class="bar"><div class="wrap">
   <a class="mark" href="#top" aria-label="Về đầu trang">BD</a>
   <div class="file">Tống Bảo Duy <span>/ Portfolio 2026</span></div>
-  <nav class="tabs" aria-label="Mục lục"><a href="#demo">Demo</a><a href="#case">Case study</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#ecommerce">Dự án khác</a><a href="#ky-nang">Kỹ năng</a></nav>
+  <nav class="tabs" aria-label="Mục lục"><a href="#demo">Demo</a><a href="#case">Case study</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#ecommerce">Dự án khác</a><a href="#dylg">DyLg</a><a href="#ky-nang">Kỹ năng</a></nav>
   <a class="share" href="#lien-he">Liên hệ</a>
 </div><div class="prog" id="prog"></div></div>
 
@@ -389,6 +412,23 @@ h1 .ch{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backward
   <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">MySQL</span></div>
 </div></section>
 
+<section class="band dots" id="dylg"><div class="wrap">
+  <div class="fl">Dự án thiết kế lại · Front-end &amp; ấn phẩm</div>
+  <h2>DyLg – nền tảng KOC mỹ phẩm Hàn</h2>
+  <p class="wip">Bản thiết kế lại của một trang web đang hoàn thiện khoảng 50%</p>
+  <p class="sub">Thiết kế lại trang chủ nền tảng KOC và trang cửa hàng, dựng thành web chạy được có chuyển động, kèm bộ 3 ấn phẩm mạng xã hội theo cùng bộ nhận diện.</p>
+  <div class="dlinks">
+    <a class="dl" href="https://claude.ai/artifact/LYZqoYmGCkKU9j8dzUbk2W" target="_blank" rel="noopener"><b>Trang chủ nền tảng KOC</b><span>Banner trượt, chiến dịch, phần thưởng, form đăng ký</span><em>Xem bản demo ↗</em></a>
+    <a class="dl" href="https://claude.ai/artifact/9Kmc65JJDtarky5hmiWmFh" target="_blank" rel="noopener"><b>Cửa hàng DyLg Shop</b><span>Danh mục, sản phẩm, mã giảm giá, giỏ hàng, motion sóng</span><em>Xem bản demo ↗</em></a>
+  </div>
+  <div class="gal" id="dylgGal">
+    <figure><a href="assets/dylg/song-moi-1x1.webp" data-pswp-width="1080" data-pswp-height="1080"><img src="assets/dylg/song-moi-1x1-thumb.webp" width="540" height="540" alt="Bài đăng DyLg: K-beauty mới cập bến, bạn trải nghiệm trước" loading="lazy" decoding="async"></a><figcaption>Bài đăng 1:1 · Sóng Mới</figcaption></figure>
+    <figure><a href="assets/dylg/koc-4x5.webp" data-pswp-width="1080" data-pswp-height="1350"><img src="assets/dylg/koc-4x5-thumb.webp" width="540" height="675" alt="Bài đăng DyLg: Lướt sóng cùng DyLg trong 3 bước" loading="lazy" decoding="async"></a><figcaption>Bài đăng 4:5 · Cách tham gia</figcaption></figure>
+    <figure><a href="assets/dylg/song-deal-9x16.webp" data-pswp-width="1080" data-pswp-height="1920"><img src="assets/dylg/song-deal-9x16-thumb.webp" width="540" height="960" alt="Story DyLg: Mua, review, nhận hoàn tiền" loading="lazy" decoding="async"></a><figcaption>Story 9:16 · Sóng Deal</figcaption></figure>
+  </div>
+  <div class="tags"><span class="tag">Figma</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Motion UI</span></div>
+</div></section>
+
 <section class="band lil" id="ky-nang"><div class="wrap">
   <div class="fl">Thư viện thành phần</div>
   <h2>Kỹ năng và học vấn</h2>
@@ -411,6 +451,13 @@ h1 .ch{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backward
     <a href="https://facebook.com/DyBao.613"><span>Facebook</span><strong>facebook.com/DyBao.613</strong></a>
     <div><span>Khu vực</span><strong>Gò Vấp, TP. Hồ Chí Minh</strong></div>
   </div>
+  <form class="cf" id="cf" novalidate>
+    <label>Họ tên<input name="name" autocomplete="name" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label class="full">Lời nhắn<textarea name="message" required></textarea></label>
+    <button type="submit">Gửi lời nhắn</button>
+    <p class="st" id="cfSt" role="status"></p>
+  </form>
 </div>
 <div class="wrap"><p class="fine">Hình minh hoạ và bản demo được dựng lại theo mô tả dự án, không phải ảnh chụp sản phẩm gốc.</p></div>
 </footer>
@@ -666,6 +713,29 @@ if(!RM&&FINE){
 /* closing headline rises letter by letter when it comes into view */
 const ct=$('#ctaT');split(ct);
 if(!RM&&HasIO&&ct.getBoundingClientRect().top>innerHeight){ct.classList.add('wait');io([ct],el=>{el.classList.remove('wait');el.classList.add('play');},{threshold:.3});}
+}
+</script>
+<script type="module">
+import PhotoSwipeLightbox from 'https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js';
+const lb=new PhotoSwipeLightbox({gallery:'#dylgGal',children:'a',pswpModule:()=>import('https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.min.js')});
+lb.init();
+</script>
+<script>
+{
+  /* FormEasy: dán URL Web app của Google Apps Script (…/exec) vào đây. Hướng dẫn: formeasy/Code.gs */
+  const FORM_URL='';
+  const f=document.getElementById('cf'),st=document.getElementById('cfSt');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!f.checkValidity()){st.textContent='Vui lòng điền đủ họ tên, email hợp lệ và lời nhắn.';return}
+    if(!FORM_URL){st.textContent='Form chưa được kết nối. Bạn có thể gửi email tới baody613@gmail.com.';return}
+    const btn=f.querySelector('button');btn.disabled=true;st.textContent='Đang gửi…';
+    const data=Object.fromEntries(new FormData(f));
+    fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
+      .then(r=>r.json()).then(()=>{st.textContent='Đã gửi, cảm ơn bạn! Mình sẽ phản hồi sớm.';f.reset()})
+      .catch(()=>{st.textContent='Gửi chưa được. Bạn thử lại hoặc email baody613@gmail.com.'})
+      .finally(()=>{btn.disabled=false});
+  });
 }
 </script>
 </body>
