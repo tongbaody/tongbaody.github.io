@@ -336,6 +336,26 @@ h1 .ch{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backward
 .cf [aria-invalid=true]{border-color:light-dark(#c4320f,#ff8466);box-shadow:0 0 0 1px light-dark(#c4320f,#ff8466)}
 .cf .shake{animation:shake .4s cubic-bezier(.36,.07,.19,.97)}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media(max-width:640px){.selbox{display:block;width:fit-content;margin-inline:auto}}
+
+/* thanh điều hướng kính nổi kiểu YouTube (chỉ điện thoại) */
+.gnav{display:none}
+@media(max-width:640px){
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.gnav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:28;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px;border-radius:999px;
+background:light-dark(rgba(255,255,255,.72),rgba(28,29,34,.72));-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+border:1px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.14));box-shadow:0 12px 32px -12px rgba(17,19,31,.45),inset 0 1px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.08))}
+.gnav a{position:relative;z-index:1;display:grid;justify-items:center;gap:2px;padding:7px 2px 6px;border-radius:999px;text-decoration:none;color:light-dark(#1c2024,#edeef0);font-size:11px;font-weight:600;line-height:1.2;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.gnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.gnav a[aria-current=true]{color:light-dark(#2b45f5,#9eb1ff)}
+.gnav a[aria-current=true] svg{transform:translateY(-1px) scale(1.08)}
+.gnav a:focus-visible{outline:3px solid light-dark(#2b45f5,#ffd84d);outline-offset:-3px}
+.gnav-lens{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;pointer-events:none;
+background:light-dark(rgba(17,19,31,.07),rgba(255,255,255,.12));box-shadow:inset 0 1px 1px light-dark(rgba(255,255,255,.95),rgba(255,255,255,.18)),inset 0 -1px 2px light-dark(rgba(17,19,31,.08),rgba(0,0,0,.3)),0 2px 8px -2px rgba(17,19,31,.18);
+transition:transform .5s cubic-bezier(.3,1.25,.45,1),width .5s cubic-bezier(.3,1.25,.45,1),scale .25s}
+.gnav.press .gnav-lens{scale:1.08 1.12}
+.totop{bottom:calc(96px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
@@ -495,6 +515,7 @@ h1 .ch{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backward
 </div></section>
 
 <button type="button" class="totop" id="toTop" aria-label="Về đầu trang"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<nav class="gnav" id="gnav" aria-label="Điều hướng nhanh"><span class="gnav-lens" id="gLens" aria-hidden="true"></span><a href="#top" data-sec="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>Trang chủ</span></a><a href="#demo" data-sec="demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v14l4-4 3 6.5 2.6-1.2-3-6.3H17z"/></svg><span>Demo</span></a><a href="#case" data-sec="case ecommerce dylg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M9 9.5v10"/></svg><span>Dự án</span></a><a href="#kinh-nghiem" data-sec="kinh-nghiem ky-nang"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17"/></svg><span>Kinh nghiệm</span></a><a href="#lien-he" data-sec="lien-he"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg><span>Liên hệ</span></a></nav>
 <footer class="band contact" id="lien-he"><div class="wrap">
   <div><h2 class="ctaT" id="ctaT">Cùng làm sản phẩm dễ dùng hơn?</h2><p>Mình rất vui được trao đổi về vị trí UI/UX Designer hoặc Front-end Developer tại đội của bạn.</p></div>
   <div class="cl">
@@ -528,7 +549,7 @@ const io=(els,fn,opt)=>{if(!HasIO){els.forEach(fn);return;}const o=new Intersect
 const split=el=>{const txt=el.textContent.normalize('NFC').trim();let i=0;el.setAttribute('aria-label',txt);el.innerHTML=txt.split(/\s+/).map(w=>`<span class="w" aria-hidden="true">${Array.from(w).map(c=>`<span class="ch" style="--i:${i++}">${esc(c)}</span>`).join('')}</span>`).join(' ');};
 split(document.querySelector('h1'));
 /* tên luôn nằm một hàng: nếu font thật rộng hơn chỗ trống thì thu nhỏ vừa khít */
-{const h=document.querySelector('h1'),box=h.parentElement;const fit=()=>{h.style.fontSize='';const cs=getComputedStyle(box);const room=box.parentElement.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(h.scrollWidth>room)h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*room/h.scrollWidth*.98)+'px';};fit();document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',fit);}
+{const h=document.querySelector('h1'),box=h.parentElement;const fit=()=>{h.style.fontSize='';const cs=getComputedStyle(box);const room=box.parentElement.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);const fill=matchMedia('(max-width:640px)').matches;if(h.scrollWidth>room||fill)h.style.fontSize=Math.min(parseFloat(getComputedStyle(h).fontSize)*room/h.scrollWidth*.985,64)+'px';};fit();document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',fit);}
 
 /* live dimension pill on the name: counts up after the selection box is drawn */
 const nb=$('#nameBox'),dim=$('#dim');
@@ -802,6 +823,16 @@ const f=$('#cf');if(f){f.addEventListener('submit',()=>{f.querySelectorAll('inpu
  f.addEventListener('input',e=>{if(e.target.checkValidity())e.target.setAttribute('aria-invalid','false');});
  f.addEventListener('animationend',e=>e.target.classList.remove('shake'));}
 }
+
+/* thanh kính: kính lúp trượt tới mục đang xem */
+{const nav=$('#gnav'),lens=$('#gLens');if(nav){const links=[...nav.querySelectorAll('a')];let act=-1;
+const place=()=>{if(act<0){lens.style.width='0';return}const a=links[act];lens.style.width=a.offsetWidth+'px';lens.style.transform=`translateX(${a.offsetLeft}px)`;};
+const set=id=>{const i=links.findIndex(a=>a.dataset.sec.split(' ').includes(id));if(i<0||i===act)return;act=i;links.forEach((a,k)=>a.setAttribute('aria-current',k===i?'true':'false'));place();};
+if(HasIO){const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set(e.target.id)}),{rootMargin:'-40% 0px -55% 0px'});
+ ['top','demo','case','kinh-nghiem','ecommerce','dylg','ky-nang','lien-he'].forEach(id=>{const el=document.getElementById(id);el&&ob.observe(el)});}
+set('top');addEventListener('resize',place);
+nav.addEventListener('pointerdown',()=>{nav.classList.add('press')});addEventListener('pointerup',()=>nav.classList.remove('press'));
+links.forEach((a,i)=>a.addEventListener('click',()=>{act=-1;set(a.dataset.sec.split(' ')[0]);}));}}
 
 /* nút về đầu trang */
 {const tt=$('#toTop'),ft=$('#lien-he');if(HasIO)new IntersectionObserver(es=>es.forEach(e=>tt.classList.toggle('on',e.isIntersecting)),{threshold:.15}).observe(ft);tt.addEventListener('click',()=>{scrollTo({top:0,behavior:RM?'auto':'smooth'});const a=document.querySelector('.bar a');a&&a.focus({preventScroll:true});});}
