@@ -370,8 +370,13 @@ transition:transform .5s cubic-bezier(.3,1.25,.45,1),width .5s cubic-bezier(.3,1
 .bar{background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:8px 10px 0}
 .bar .wrap{padding:5px;border-radius:999px;background:light-dark(rgba(255,255,255,.72),rgba(28,29,34,.72));-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.14));box-shadow:0 12px 32px -12px rgba(17,19,31,.45),inset 0 1px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.08))}
 .mark,.share{border-radius:999px;width:86px;height:40px;padding:0;justify-content:center;place-items:center;box-sizing:border-box}
-.isl-pill{max-width:calc(100vw - 228px)}
+.isl-pill{max-width:calc(100vw - 212px);padding:0 12px;gap:7px}
 .prog{left:30px;right:30px;bottom:-4px;border-radius:2px}}
+@media(max-width:640px){.gnav{transition:transform .38s cubic-bezier(.3,1,.4,1),opacity .3s}
+html.navhide .gnav{transform:translateY(calc(100% + 24px + env(safe-area-inset-bottom)));opacity:0;pointer-events:none}
+.totop{transition:opacity .25s ease,transform .3s cubic-bezier(.3,1.4,.5,1),bottom .38s cubic-bezier(.3,1,.4,1),visibility 0s}
+html.navhide .totop{bottom:calc(16px + env(safe-area-inset-bottom))}}
+@media(max-width:380px){.isl-pill{font-size:13px}}
 </style>
 </head>
 <body>
@@ -839,13 +844,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close(true);});
 document.addEventListener('click',e=>{if(!isl.contains(e.target))close();});
 if(HasIO){const ob=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.findIndex(x=>x.el===e.target);if(i>-1&&i!==cur){cur=i;showSec();}}});},{rootMargin:'-40% 0px -55% 0px'});secs.forEach(x=>x.el&&ob.observe(x.el));}
 txt.textContent='Đầu trang';fit();showSec();
+/* font thật tải xong thường rộng hơn font dự phòng: đo lại để chữ không bị cắt */
+document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',fit);
 /* nối thông báo vào các thao tác có sẵn */
 const watchBtn=(id,msg)=>{const b=document.getElementById(id);if(!b)return;new MutationObserver(()=>{const t=b.textContent;if(t==='Đã sao chép')islNote(msg,'ok');else if(t==='Chưa sao chép được')islNote('Chưa chép được','err');}).observe(b,{childList:true,characterData:true,subtree:true});};
 watchBtn('copyMail','Đã chép email');watchBtn('copyCode','Đã chép mã');
 const st=$('#cfSt');if(st)new MutationObserver(()=>{const t=st.textContent;
  if(t.startsWith('Đang gửi'))islNote('Đang gửi…','busy');
  else if(t.startsWith('Đã gửi'))islNote('Đã gửi lời nhắn','ok',3200);
- else if(t.startsWith('Vui lòng'))islNote('Điền đủ thông tin','warn');
+ else if(t.startsWith('Vui lòng'))islNote('Thiếu thông tin','warn');
  else if(t.startsWith('Gửi chưa')||t.startsWith('Form chưa'))islNote('Chưa gửi được','err',3200);}).observe(st,{childList:true,characterData:true,subtree:true});
 /* form: đánh dấu và rung nhẹ ô còn thiếu */
 const f=$('#cf');if(f){f.addEventListener('submit',()=>{f.querySelectorAll('input,textarea').forEach(el=>{const bad=!el.checkValidity();el.setAttribute('aria-invalid',bad?'true':'false');if(bad&&!RM){el.classList.remove('shake');el.offsetWidth;el.classList.add('shake');}});},true);
@@ -862,6 +869,15 @@ if(HasIO){const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecti
 set('top');addEventListener('resize',place);
 nav.addEventListener('pointerdown',()=>{nav.classList.add('press')});addEventListener('pointerup',()=>nav.classList.remove('press'));
 let want=null;links.forEach(a=>a.addEventListener('click',()=>{want=a.dataset.sec.split(' ')[0];act=-1;set(want,true);}));addEventListener('navdone',()=>{if(want){act=-1;set(want,true);want=null;}});}}
+
+/* thanh kính ở đáy: trượt xuống khi cuộn xuống, hiện lại khi cuộn lên */
+{const root=document.documentElement,nav=$('#gnav');let last=scrollY,tick=false;
+const upd=()=>{tick=false;const y=scrollY,d=y-last;const end=y+innerHeight>=root.scrollHeight-4;
+ if(window.navLock||y<120||end||(nav&&nav.contains(document.activeElement)))root.classList.remove('navhide');
+ else if(d>8)root.classList.add('navhide');else if(d<-8)root.classList.remove('navhide');
+ if(Math.abs(d)>8)last=y;};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+nav&&nav.addEventListener('focusin',()=>root.classList.remove('navhide'));}
 
 /* nút về đầu trang */
 {const tt=$('#toTop'),ft=$('#lien-he');if(HasIO)new IntersectionObserver(es=>es.forEach(e=>tt.classList.toggle('on',e.isIntersecting)),{threshold:.15}).observe(ft);tt.addEventListener('click',()=>{goTo(document.getElementById('top'),'#top');const a=document.querySelector('.bar a');a&&a.focus({preventScroll:true});});}
