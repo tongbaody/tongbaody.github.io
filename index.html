@@ -291,6 +291,18 @@ h1 .ch{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backward
 .gal figure{margin:0}.gal a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
 .gal img{display:block;width:100%;height:auto}.gal figcaption{font-size:var(--step--1);color:var(--mut);margin-top:8px}
 @media(max-width:720px){.dlinks{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Graphic Design – thư viện tác phẩm có bộ lọc */
+.gflt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.gflt button{border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:40px;padding:0 14px;border-radius:999px;font:600 var(--step--1) inherit;font-family:inherit;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.gflt button:hover{border-color:var(--sel2)}
+.gflt button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff}
+.gflt button span{font-variant-numeric:tabular-nums;font-weight:500;opacity:.75}
+.ggal figure{transition:opacity .25s ease}.ggal figure.in{animation:gin .35s ease both}
+@keyframes gin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ggal a{position:relative;transition:transform .2s ease,box-shadow .2s ease}
+.ggal a:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgba(17,19,31,.45)}
+.ggal a:focus-visible{outline:3px solid var(--sel2);outline-offset:3px}
+.gflt[hidden],.gflt button[hidden],.ggal figure[hidden]{display:none}
 /* form liên hệ (FormEasy) */
 .cf{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
 .cf label{display:grid;gap:4px;font-size:var(--step--1)}.cf .full{grid-column:1/-1}
@@ -382,7 +394,7 @@ html.navhide .totop{bottom:calc(16px + env(safe-area-inset-bottom))}}
 <body>
 <div class="bar"><div class="wrap">
   <a class="mark" href="#top" aria-label="Về đầu trang">TBD</a>
-  <div class="isl" id="isl"><button type="button" class="isl-pill" id="islBtn" aria-expanded="false" aria-controls="islMenu" aria-label="Mục đang xem, bấm để mở mục lục"><span class="isl-dot" aria-hidden="true"></span><span class="isl-txt" id="islTxt">Đầu trang</span><svg class="isl-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav class="isl-menu" id="islMenu" aria-label="Đi tới mục" hidden><a href="#top">Đầu trang</a><a href="#demo">Demo</a><a href="#case">Case study</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#ecommerce">Dự án khác</a><a href="#dylg">DyLg</a><a href="#ky-nang">Kỹ năng</a><a href="#lien-he">Liên hệ</a></nav></div><p class="sr-only" id="islLive" role="status" aria-live="polite"></p>
+  <div class="isl" id="isl"><button type="button" class="isl-pill" id="islBtn" aria-expanded="false" aria-controls="islMenu" aria-label="Mục đang xem, bấm để mở mục lục"><span class="isl-dot" aria-hidden="true"></span><span class="isl-txt" id="islTxt">Đầu trang</span><svg class="isl-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav class="isl-menu" id="islMenu" aria-label="Đi tới mục" hidden><a href="#top">Đầu trang</a><a href="#demo">Demo</a><a href="#case">Case study</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#ecommerce">Dự án khác</a><a href="#dylg">DyLg</a><a href="#graphic">Graphic Design</a><a href="#ky-nang">Kỹ năng</a><a href="#lien-he">Liên hệ</a></nav></div><p class="sr-only" id="islLive" role="status" aria-live="polite"></p>
   <div class="file">Tống Bảo Duy <span>/ Portfolio 2026</span></div>
   <nav class="tabs" aria-label="Mục lục"><a href="#demo">Demo</a><a href="#case">Case study</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#ecommerce">Dự án khác</a><a href="#dylg">DyLg</a><a href="#ky-nang">Kỹ năng</a></nav>
   <a class="share" href="mailto:baody613@gmail.com" aria-label="Gửi email cho Duy: baody613@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:6px;flex:none"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Email</a>
@@ -521,6 +533,25 @@ html.navhide .totop{bottom:calc(16px + env(safe-area-inset-bottom))}}
   <div class="tags"><span class="tag">Figma</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Motion UI</span></div>
 </div></section>
 
+<section class="band" id="graphic"><div class="wrap">
+  <div class="fl">Graphic Design · Ấn phẩm &amp; nhận diện</div>
+  <h2>Thư viện thiết kế đồ hoạ</h2>
+  <p class="sub">Ấn phẩm mạng xã hội, nhận diện thương hiệu và poster. Chọn một nhóm để lọc, bấm vào ảnh để xem cỡ lớn.</p>
+  <div class="gflt" id="gFlt" role="group" aria-label="Lọc tác phẩm theo nhóm">
+    <button type="button" data-f="all" aria-pressed="true">Tất cả <span></span></button>
+    <button type="button" data-f="social" aria-pressed="false">Mạng xã hội <span></span></button>
+    <button type="button" data-f="branding" aria-pressed="false">Nhận diện thương hiệu <span></span></button>
+    <button type="button" data-f="poster" aria-pressed="false">Poster <span></span></button>
+  </div>
+  <p class="sr-only" id="gLive" role="status" aria-live="polite"></p>
+  <div class="gal ggal" id="gGal">
+    <figure data-cat="social"><a href="assets/graphic/wavr-song-moi-1x1.webp" data-pswp-width="1080" data-pswp-height="1080"><img src="assets/graphic/wavr-song-moi-1x1-thumb.webp" width="540" height="540" alt="Bài đăng WAVR 1:1: K-beauty mới cập bến, bạn trải nghiệm trước" loading="lazy" decoding="async"></a><figcaption>Bài đăng 1:1 · Sóng Mới · WAVR</figcaption></figure>
+    <figure data-cat="social"><a href="assets/graphic/wavr-koc-4x5.webp" data-pswp-width="1080" data-pswp-height="1350"><img src="assets/graphic/wavr-koc-4x5-thumb.webp" width="540" height="675" alt="Bài đăng WAVR 4:5: Lướt sóng cùng WAVR trong 3 bước" loading="lazy" decoding="async"></a><figcaption>Bài đăng 4:5 · Cách tham gia KOC · WAVR</figcaption></figure>
+    <figure data-cat="social"><a href="assets/graphic/wavr-song-deal-9x16.webp" data-pswp-width="1080" data-pswp-height="1920"><img src="assets/graphic/wavr-song-deal-9x16-thumb.webp" width="540" height="960" alt="Story WAVR 9:16: Mua, review, nhận hoàn tiền" loading="lazy" decoding="async"></a><figcaption>Story 9:16 · Sóng Deal · WAVR</figcaption></figure>
+  </div>
+  <div class="tags"><span class="tag">Photoshop</span><span class="tag">Illustrator</span><span class="tag">Figma</span><span class="tag">Bố cục &amp; typography</span></div>
+</div></section>
+
 <section class="band lil" id="ky-nang"><div class="wrap">
   <div class="fl">Thư viện thành phần</div>
   <h2>Kỹ năng và học vấn</h2>
@@ -536,7 +567,7 @@ html.navhide .totop{bottom:calc(16px + env(safe-area-inset-bottom))}}
 </div></section>
 
 <button type="button" class="totop" id="toTop" aria-label="Về đầu trang"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<nav class="gnav" id="gnav" aria-label="Điều hướng nhanh"><span class="gnav-lens" id="gLens" aria-hidden="true"></span><a href="#top" data-sec="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>Trang chủ</span></a><a href="#demo" data-sec="demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v14l4-4 3 6.5 2.6-1.2-3-6.3H17z"/></svg><span>Demo</span></a><a href="#case" data-sec="case ecommerce dylg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M9 9.5v10"/></svg><span>Dự án</span></a><a href="#kinh-nghiem" data-sec="kinh-nghiem ky-nang"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17"/></svg><span>Kinh nghiệm</span></a><a href="#lien-he" data-sec="lien-he"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg><span>Liên hệ</span></a></nav>
+<nav class="gnav" id="gnav" aria-label="Điều hướng nhanh"><span class="gnav-lens" id="gLens" aria-hidden="true"></span><a href="#top" data-sec="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>Trang chủ</span></a><a href="#demo" data-sec="demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v14l4-4 3 6.5 2.6-1.2-3-6.3H17z"/></svg><span>Demo</span></a><a href="#case" data-sec="case ecommerce dylg graphic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M9 9.5v10"/></svg><span>Dự án</span></a><a href="#kinh-nghiem" data-sec="kinh-nghiem ky-nang"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17"/></svg><span>Kinh nghiệm</span></a><a href="#lien-he" data-sec="lien-he"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg><span>Liên hệ</span></a></nav>
 <footer class="band contact" id="lien-he"><div class="wrap">
   <div><h2 class="ctaT" id="ctaT">Cùng làm sản phẩm dễ dùng hơn?</h2><p>Mình rất vui được trao đổi về vị trí UI/UX Designer hoặc Front-end Developer tại đội của bạn.</p></div>
   <div class="cl">
@@ -890,6 +921,23 @@ nav&&nav.addEventListener('focusin',()=>root.classList.remove('navhide'));}
 import PhotoSwipeLightbox from 'https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js';
 const lb=new PhotoSwipeLightbox({gallery:'#dylgGal',children:'a',pswpModule:()=>import('https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.min.js')});
 lb.init();
+/* Graphic Design: bộ lọc + PhotoSwipe chỉ lướt qua ảnh đang hiện */
+{
+  const gal=document.getElementById('gGal'),flt=document.getElementById('gFlt'),live=document.getElementById('gLive');
+  const figs=[...gal.querySelectorAll('figure')],btns=[...flt.querySelectorAll('button')];
+  const RMg=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* đếm số tác phẩm mỗi nhóm; nhóm chưa có tác phẩm thì ẩn nút */
+  btns.forEach(b=>{const f=b.dataset.f,n=f==='all'?figs.length:figs.filter(x=>x.dataset.cat===f).length;b.querySelector('span').textContent=n;b.hidden=n===0;});
+  if(btns.filter(b=>!b.hidden).length<=2)flt.hidden=true; /* chỉ có một nhóm thì không cần bộ lọc */
+  flt.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;
+    btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    let n=0;figs.forEach(x=>{const on=f==='all'||x.dataset.cat===f;x.hidden=!on;x.classList.remove('in');if(on){n++;if(!RMg){void x.offsetWidth;x.classList.add('in');}}});
+    live.textContent=`Đang hiện ${n} tác phẩm`+(f==='all'?'':` nhóm ${b.firstChild.textContent.trim()}`);
+  });
+  const glb=new PhotoSwipeLightbox({gallery:'#gGal',children:'figure:not([hidden]) > a',pswpModule:()=>import('https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.min.js')});
+  glb.init();
+}
 </script>
 <script>
 {
