@@ -9,11 +9,34 @@ image: /assets/og-image.png
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tống Bảo Duy</title>
 {% seo title=false %}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" media="print" onload="this.media='all'">
+<!-- phông tự lưu trên site; tải trước phông tiêu đề để chữ lớn không bị nhảy khi phông về -->
+<link rel="preload" href="/assets/fonts/unbounded-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-600-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <style>
+/* Be Vietnam Pro & Unbounded (SIL Open Font License 1.1), tự lưu từ Google Fonts: bỏ bộ chữ Cyrillic, giữ latin, latin-ext, vietnamese. */
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/be-vietnam-pro-400-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/be-vietnam-pro-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-0101, U+0104-010F, U+0112-0127, U+012A-0167, U+016A-019F, U+01A2-01AE, U+01B1-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EFA-1EFF, U+2020, U+20A0-20AA, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/be-vietnam-pro-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/be-vietnam-pro-500-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/be-vietnam-pro-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-0101, U+0104-010F, U+0112-0127, U+012A-0167, U+016A-019F, U+01A2-01AE, U+01B1-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EFA-1EFF, U+2020, U+20A0-20AA, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/be-vietnam-pro-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 600; font-display: swap; src: url(/assets/fonts/be-vietnam-pro-600-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 600; font-display: swap; src: url(/assets/fonts/be-vietnam-pro-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-0101, U+0104-010F, U+0112-0127, U+012A-0167, U+016A-019F, U+01A2-01AE, U+01B1-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EFA-1EFF, U+2020, U+20A0-20AA, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 600; font-display: swap; src: url(/assets/fonts/be-vietnam-pro-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 700; font-display: swap; src: url(/assets/fonts/be-vietnam-pro-700-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 700; font-display: swap; src: url(/assets/fonts/be-vietnam-pro-700-latin-ext.woff2) format('woff2'); unicode-range: U+0100-0101, U+0104-010F, U+0112-0127, U+012A-0167, U+016A-019F, U+01A2-01AE, U+01B1-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EFA-1EFF, U+2020, U+20A0-20AA, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 700; font-display: swap; src: url(/assets/fonts/be-vietnam-pro-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 600; font-display: swap; src: url(/assets/fonts/unbounded-600-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 600; font-display: swap; src: url(/assets/fonts/unbounded-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-0101, U+0104-010F, U+0112-0127, U+012A-0167, U+016A-019F, U+01A2-01AE, U+01B1-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EFA-1EFF, U+2020, U+20A0-20AA, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 600; font-display: swap; src: url(/assets/fonts/unbounded-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 700; font-display: swap; src: url(/assets/fonts/unbounded-600-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 700; font-display: swap; src: url(/assets/fonts/unbounded-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-0101, U+0104-010F, U+0112-0127, U+012A-0167, U+016A-019F, U+01A2-01AE, U+01B1-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EFA-1EFF, U+2020, U+20A0-20AA, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 700; font-display: swap; src: url(/assets/fonts/unbounded-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 800; font-display: swap; src: url(/assets/fonts/unbounded-600-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 800; font-display: swap; src: url(/assets/fonts/unbounded-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-0101, U+0104-010F, U+0112-0127, U+012A-0167, U+016A-019F, U+01A2-01AE, U+01B1-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EFA-1EFF, U+2020, U+20A0-20AA, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 800; font-display: swap; src: url(/assets/fonts/unbounded-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 /* VOICE  a designer's portfolio that feels like opening his working file: playful, precise, product-grade
    IDEA   a design-tool canvas: dot grid, selection boxes with live dimensions, cursors, sticky comments, frames
    PICTURE a working mini version of his no-code Landing Page builder (drag, reorder, desktop/mobile preview, exported code)
@@ -56,7 +79,7 @@ h1{font:800 clamp(1.75rem,9.2vi,7.375rem)/1.02 var(--disp);white-space:nowrap;le
 .cur{position:absolute;display:flex;align-items:flex-start;gap:2px;pointer-events:none;z-index:2}
 .cur b{font-size:12px;font-weight:600;color:#fff;padding:3px 9px;border-radius:0 8px 8px 8px;margin-top:16px;white-space:nowrap}
 .cur.me{left:-14px;top:-30px}.cur.me b{background:var(--sel)}
-.cur.you{right:4%;bottom:-70px;animation:drift 6s ease-in-out infinite}.cur.you b{background:var(--coral)}
+.cur.you{right:4%;bottom:-70px;animation:drift 6s ease-in-out infinite}.cur.you b{background:var(--coral);color:#2b120b}
 @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-90px,-34px)}}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .role{font-size:var(--step-1);font-weight:700;margin:0 0 12px}
@@ -68,7 +91,7 @@ h1{font:800 clamp(1.75rem,9.2vi,7.375rem)/1.02 var(--disp);white-space:nowrap;le
 .sticky p{margin:0 0 8px;font-weight:600;font-size:var(--step-0)}
 .sticky small{font-size:13px}
 .insp{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.insp header{font-size:13px;font-weight:600;padding:10px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mut)}
+.insp .ih{font-size:13px;font-weight:600;padding:10px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mut)}
 .insp dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto}
 .insp dt,.insp dd{padding:11px 16px;border-bottom:1px solid var(--line);margin:0}
 .insp dt{color:var(--mut);font-size:var(--step-0)}
@@ -140,6 +163,7 @@ h1{font:800 clamp(1.75rem,9.2vi,7.375rem)/1.02 var(--disp);white-space:nowrap;le
 .cmp svg{width:100%;height:100%;display:block}
 .knob{position:absolute;top:0;bottom:0;width:2px;background:var(--coral);transform:translateX(-1px);pointer-events:none}
 .knob::after{content:"";position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,255,255,.9)}
+.cmp:has(input:focus-visible) .knob::after{box-shadow:0 0 0 4px #fff,0 0 0 7px #2b45f5}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
 .cmp .lb{position:absolute;bottom:10px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:5px;pointer-events:none}
 .lb.l{left:10px;background:#11131f;color:#fff}.lb.r{right:10px;background:var(--coral);color:#2b120b}
@@ -245,6 +269,9 @@ h1 .ch{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backward
 .cur.you.follow{animation:none;left:0;top:0;right:auto;bottom:auto}
 .in{animation:up .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d,0s)}
 @keyframes up{from{opacity:0;transform:translateY(26px)}}
+/* đoạn giới thiệu là phần tử LCP: chỉ trượt lên, không ẩn, để chữ hiện ngay khi tải */
+.hero .lead.in{animation-name:upT}@keyframes upT{from{transform:translateY(26px)}}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--sel);color:#fff;padding:10px 14px;border-radius:8px;font-weight:600}.skip:focus{top:12px}
 .sticky.in{animation-name:slap}
 @keyframes slap{0%{opacity:0;transform:translateY(-60px) rotate(-14deg) scale(1.08)}60%{opacity:1;transform:translateY(4px) rotate(1.5deg) scale(1)}100%{transform:rotate(-1.6deg)}}
 .sticky{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
@@ -310,7 +337,7 @@ h1 .ch{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backward
 .m-btn{height:11cqw;margin-top:2cqw;border-radius:6cqw;background:#2b45f5;color:#fff;font:600 3.8cqw/11cqw "Be Vietnam Pro",system-ui,sans-serif;text-align:center;overflow:hidden;animation:mkBtn 3.2s infinite}
 .m-btn em{display:block;font-style:normal;white-space:nowrap;animation:mkBtnT 3.2s infinite}
 .m-bag{position:absolute;top:7cqw;right:7cqw;width:9cqw}.m-bag svg{display:block;width:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-.m-bag b{position:absolute;top:-2cqw;right:-3cqw;min-width:5.6cqw;height:5.6cqw;border-radius:3cqw;background:#ff5a3c;color:#fff;font:700 3.4cqw/5.6cqw system-ui,sans-serif;text-align:center;animation:mkPop 3.2s infinite}
+.m-bag b{position:absolute;top:-2cqw;right:-3cqw;min-width:5.6cqw;height:5.6cqw;border-radius:3cqw;background:#ff5a3c;color:#2b120b;font:700 3.4cqw/5.6cqw system-ui,sans-serif;text-align:center;animation:mkPop 3.2s infinite}
 @keyframes mkBtn{0%,18%{transform:scale(1);background:#2b45f5}24%{transform:scale(.92);background:#2b45f5}32%,82%{transform:scale(1);background:#15803d}90%,100%{background:#2b45f5}}
 @keyframes mkBtnT{0%,26%{transform:translateY(0)}34%,82%{transform:translateY(-100%)}90%,100%{transform:translateY(0)}}
 @keyframes mkPop{0%,34%{transform:scale(0)}42%{transform:scale(1.35)}50%,82%{transform:scale(1)}90%,100%{transform:scale(0)}}
@@ -443,15 +470,17 @@ html.navhide .totop{bottom:calc(16px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
-<div class="bar"><div class="wrap">
-  <a class="mark" href="#top" aria-label="Về đầu trang">TBD</a>
+<a class="skip" href="#noi-dung">Bỏ qua, tới nội dung</a>
+<header class="bar"><div class="wrap">
+  <a class="mark" href="#top" aria-label="TBD, về đầu trang">TBD</a>
   <div class="isl" id="isl"><button type="button" class="isl-pill" id="islBtn" aria-expanded="false" aria-controls="islMenu" aria-label="Mục đang xem, bấm để mở mục lục"><span class="isl-dot" aria-hidden="true"></span><span class="isl-txt" id="islTxt">Đầu trang</span><svg class="isl-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav class="isl-menu" id="islMenu" aria-label="Đi tới mục" hidden><a href="#top">Đầu trang</a><a href="#demo">Demo</a><a href="#case">Case study</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#ecommerce">Dự án khác</a><a href="#dylg">DyLg</a><a href="#graphic">Graphic Design</a><a href="#motion">Motion</a><a href="#ky-nang">Kỹ năng</a><a href="#lien-he">Liên hệ</a></nav></div><p class="sr-only" id="islLive" role="status" aria-live="polite"></p>
   <div class="file">Tống Bảo Duy <span>/ Portfolio 2026</span></div>
   <nav class="tabs" aria-label="Mục lục"><a href="#demo">Demo</a><a href="#case">Case study</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#ecommerce">Dự án khác</a><a href="#dylg">DyLg</a><a href="#graphic">Graphic</a><a href="#motion">Motion</a><a href="#ky-nang">Kỹ năng</a></nav>
   <a class="share" href="mailto:baody613@gmail.com" aria-label="Gửi email cho Duy: baody613@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:6px;flex:none"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Email</a>
-</div><div class="prog" id="prog"></div></div>
+</div><div class="prog" id="prog"></div></header>
 
-<header class="band dots hero" id="top">
+<main id="noi-dung" tabindex="-1">
+<section class="band dots hero" id="top" aria-label="Giới thiệu">
 <span class="cur you" id="you" aria-hidden="true"><svg width="18" height="22" viewBox="0 0 18 22"><path d="M1 1v17l5-5 4 8 3-1.5-4-8h7z" fill="#ff5a3c" stroke="#fff" stroke-width="1.5"/></svg><b>Bạn</b></span>
 <div class="wrap">
   <div class="fl in">Trang chủ · Xin chào</div>
@@ -469,7 +498,7 @@ html.navhide .totop{bottom:calc(16px + env(safe-area-inset-bottom))}}
     </div>
     <div>
       <div class="sticky in" style="--d:1.3s"><p>Đang tìm vị trí chính thức: UI/UX Designer hoặc Front-end Developer.</p><small>TP. Hồ Chí Minh · Sẵn sàng đi làm ngay</small></div>
-      <div class="insp in" style="--d:1.5s"><header><span>Thông số</span><span>Duy</span></header><dl>
+      <div class="insp in" style="--d:1.5s"><div class="ih"><span>Thông số</span><span>Duy</span></div><dl>
         <dt>Tỷ lệ giữ chân người dùng</dt><dd class="big" data-count="25" data-pre="+" data-suf="%">+25%</dd>
         <dt>Mốc thiết kế đúng hạn</dt><dd class="big" data-count="100" data-suf="%">100%</dd>
         <dt>Đại học Greenwich, CNTT</dt><dd>2021 – 2026</dd>
@@ -477,7 +506,7 @@ html.navhide .totop{bottom:calc(16px + env(safe-area-inset-bottom))}}
       </dl></div>
     </div>
   </div>
-</div></header>
+</div></section>
 
 <div class="tick" aria-hidden="true"><div id="tk"></div></div>
 
@@ -495,7 +524,7 @@ html.navhide .totop{bottom:calc(16px + env(safe-area-inset-bottom))}}
     </div>
     <div class="pal" id="pal"><h3>Khối</h3></div>
     <div class="cv"><div class="page" id="page"></div></div>
-    <div class="cpanel"><h3>Mã xuất ra (design-to-code)</h3><pre id="code"></pre><button type="button" class="tb" id="copyCode">Sao chép mã</button></div>
+    <div class="cpanel"><h3>Mã xuất ra (design-to-code)</h3><pre id="code" tabindex="0" aria-label="Mã HTML xuất ra"></pre><button type="button" class="tb" id="copyCode">Sao chép mã</button></div>
   </div>
   <p class="note">Mẹo: bấm một khối để chọn, rồi dùng nút ↑ ↓ ✕ hoặc phím Delete. Trên điện thoại, chạm vào khối bên trái để thêm.</p>
 </div></section>
@@ -659,6 +688,7 @@ html.navhide .totop{bottom:calc(16px + env(safe-area-inset-bottom))}}
 </div></section>
 
 <button type="button" class="totop" id="toTop" aria-label="Về đầu trang"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</main>
 <nav class="gnav" id="gnav" aria-label="Điều hướng nhanh"><span class="gnav-lens" id="gLens" aria-hidden="true"></span><a href="#top" data-sec="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>Trang chủ</span></a><a href="#demo" data-sec="demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v14l4-4 3 6.5 2.6-1.2-3-6.3H17z"/></svg><span>Demo</span></a><a href="#case" data-sec="case ecommerce dylg graphic motion"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M9 9.5v10"/></svg><span>Dự án</span></a><a href="#kinh-nghiem" data-sec="kinh-nghiem ky-nang"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17"/></svg><span>Kinh nghiệm</span></a><a href="#lien-he" data-sec="lien-he"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg><span>Liên hệ</span></a></nav>
 <footer class="band contact" id="lien-he"><div class="wrap">
   <div><h2 class="ctaT" id="ctaT">Cùng làm sản phẩm dễ dùng hơn?</h2><p>Mình rất vui được trao đổi về vị trí UI/UX Designer hoặc Front-end Developer tại đội của bạn.</p></div>
@@ -730,7 +760,7 @@ function render(){
 }
 function draw(){
   page.classList.toggle('m',mobile);
-  page.innerHTML=st.blocks.length?st.blocks.map(b=>{const on=b.id===st.sel;return `<div class="blk${on?' on':''}${b.id===fresh?' new':''}" data-id="${b.id}" draggable="true" tabindex="0" role="button" aria-label="Khối ${esc(CAT[b.t].n)}"><span class="bl">${esc(CAT[b.t].n)}</span>${CAT[b.t].h}${on?'<span class="ops"><button type="button" data-op="up" aria-label="Đưa lên">↑</button><button type="button" data-op="down" aria-label="Đưa xuống">↓</button><button type="button" data-op="del" aria-label="Xoá khối">✕</button></span>':''}</div>`;}).join(''):'<div class="empty">Kéo một khối vào đây, hoặc bấm vào khối bên trái</div>';
+  page.innerHTML=st.blocks.length?st.blocks.map(b=>{const on=b.id===st.sel;return `<div class="blk${on?' on':''}${b.id===fresh?' new':''}" data-id="${b.id}" draggable="true" tabindex="0" role="group" aria-roledescription="khối" aria-label="${esc(CAT[b.t].n)}${on?', đang chọn':''}"><span class="bl">${esc(CAT[b.t].n)}</span>${CAT[b.t].h}${on?'<span class="ops"><button type="button" data-op="up" aria-label="Đưa lên">↑</button><button type="button" data-op="down" aria-label="Đưa xuống">↓</button><button type="button" data-op="del" aria-label="Xoá khối">✕</button></span>':''}</div>`;}).join(''):'<div class="empty">Kéo một khối vào đây, hoặc bấm vào khối bên trái</div>';
   code.innerHTML=esc('<main>')+'\n'+st.blocks.map(b=>{const l=esc(`  <section class="${CAT[b.t].tag}">…</section>`);return b.id===fresh?`<span class="nl">${l}</span>`:l;}).join('\n')+(st.blocks.length?'\n':'')+esc('</main>');
   info.textContent=`${st.blocks.length} khối · ${mobile?'375 px':'1440 px'}`;
   undoB.disabled=!hist.length;
