@@ -291,21 +291,8 @@ h1 .ch{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backward
 .gal figure{margin:0}.gal a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
 .gal img{display:block;width:100%;height:auto}.gal figcaption{font-size:var(--step--1);color:var(--mut);margin-top:8px}
 @media(max-width:720px){.dlinks{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* Motion – showreel & micro-interaction. Khung .mk là bản minh hoạ CSS, tự ẩn khi figure không còn class "ph" (đã có video thật) */
-.reel{margin:0 0 28px}.reel figcaption,.clip figcaption{margin-top:10px}
-.reel figcaption b,.clip figcaption b{display:block;font-size:var(--step-0)}.reel figcaption span,.clip figcaption span{font-size:13px;color:var(--mut)}
-.rbox{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0b0b0f;border:1px solid var(--line)}
-.rbox video,.cbox video{display:block;width:100%;height:100%;object-fit:cover}
-.reel.ph video,.clip.ph video{display:none}.reel:not(.ph) .rph,.clip:not(.ph) .mk{display:none}
-.rph{position:absolute;inset:0;display:grid;place-items:center;color:#f0f1f7;background:radial-gradient(110% 90% at 15% 0,#1d2e62,transparent 60%),radial-gradient(80% 80% at 100% 100%,#3a1d14,transparent 60%),#0b0b0f}
-.rph-c{display:grid;justify-items:center;gap:6px;text-align:center;padding-bottom:6%}
-.rph-play{display:grid;place-items:center;width:clamp(52px,9vw,84px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);margin-bottom:10px}
-.rph-play svg{width:42%;fill:#fff;margin-left:6%}
-.rph-c b{font:700 clamp(1.25rem,.9rem + 1.6vi,2.25rem)/1.1 var(--disp);letter-spacing:-.02em}.rph-c span{color:#b0b4ba;font-size:var(--step--1)}
-.rph-tl{position:absolute;left:5%;right:5%;bottom:7%;display:flex;gap:4px;height:clamp(10px,2vw,18px)}
-.rph-tl span{flex:var(--w) 1 0;border-radius:4px;background:var(--c);opacity:.75}
-.rph-tl i{position:absolute;top:-8px;bottom:-8px;left:62%;width:2px;border-radius:2px;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.15);animation:rphHd 4.5s cubic-bezier(.4,0,.2,1) both}
-@keyframes rphHd{from{left:0}}
+/* Motion – micro-interaction dựng bằng CSS */
+.clip figcaption{margin-top:10px}.clip figcaption b{display:block;font-size:var(--step-0)}.clip figcaption span{font-size:13px;color:var(--mut)}
 .clips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 22px}
 .clip{margin:0}
 .cbox{position:relative;aspect-ratio:4/3;container-type:inline-size;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
@@ -313,7 +300,7 @@ h1 .ch{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backward
 .cplay svg{width:16px;height:16px;fill:currentColor}.cplay .i-play,.clip.paused .cplay .i-pause{display:none}.clip.paused .cplay .i-play{display:block}
 .cplay:focus-visible{outline:2px solid var(--sel2);outline-offset:2px}
 .clip.paused .mk *,.clip.paused .mk::after{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.clip.ph .cplay{display:none}}
+@media(prefers-reduced-motion:reduce){.cplay{display:none}}
 .mk{position:absolute;inset:10px;background:#fff;border:1px solid #e0e1e6;border-radius:8px;overflow:hidden;color:#11131f}
 .mk i{display:block;height:3.4cqw;border-radius:2cqw;background:#d9d9e0}.mk i.s{width:60%}
 .mk-cart{display:flex;gap:7cqw;align-items:center;padding:0 9cqw}
@@ -616,52 +603,35 @@ html.navhide .totop{bottom:calc(16px + env(safe-area-inset-bottom))}}
 </div></section>
 
 <section class="band dots" id="motion"><div class="wrap">
-  <div class="fl">Motion &amp; Animation · Showreel</div>
+  <div class="fl">Motion &amp; Animation · Micro-interaction</div>
   <h2>Chuyển động giúp giao diện dễ hiểu hơn</h2>
-  <p class="wip">Đang dựng showreel · clip dưới đây là bản minh hoạ bằng CSS</p>
-  <p class="sub">Mình dùng motion để cho người dùng thấy điều gì vừa xảy ra: một món vừa vào giỏ, một khối vừa được thả, dữ liệu đang tải. Mỗi chuyển động đều ngắn, có mục đích và tự tắt khi máy bạn bật chế độ giảm chuyển động.</p>
-  <!-- VIDEO THẬT: đặt file vào assets/motion/ đúng tên trong data-src / data-poster, rồi xoá class "ph" ở figure tương ứng.
-       Clip ngắn: WebM (VP9) + MP4 (H.264), không tiếng, 3–6 giây, 800×600, mỗi file nên dưới 500 KB. Showreel: 1920×1080, có thể có tiếng. -->
-  <figure class="reel ph" id="reel">
-    <div class="rbox">
-      <video controls playsinline preload="none" data-poster="assets/motion/showreel-poster.webp" aria-label="Showreel motion 2026"><source data-src="assets/motion/showreel.webm" type="video/webm"><source data-src="assets/motion/showreel.mp4" type="video/mp4"></video>
-      <div class="rph" aria-hidden="true">
-        <div class="rph-c"><span class="rph-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>Showreel 2026</b><span>Đang dựng, sẽ cập nhật sớm</span></div>
-        <div class="rph-tl"><span style="--w:18;--c:#2b45f5"></span><span style="--w:11;--c:#ff5a3c"></span><span style="--w:22;--c:#8394ff"></span><span style="--w:9;--c:#ffd84d"></span><span style="--w:20;--c:#2b45f5"></span><span style="--w:14;--c:#ff5a3c"></span><i></i></div>
-      </div>
-    </div>
-    <figcaption><b>Showreel 2026</b><span>Motion UI, micro-interaction và hoạt hình cho ấn phẩm mạng xã hội</span></figcaption>
-  </figure>
+  <p class="sub">Mình dùng motion để cho người dùng thấy điều gì vừa xảy ra: một món vừa vào giỏ, một khối vừa được thả, dữ liệu đang tải. Bốn micro-interaction dưới đây được dựng hoàn toàn bằng CSS và chạy trực tiếp trên trang, không phải video. Chúng chỉ chạy khi bạn cuộn tới và đứng yên nếu máy bật chế độ giảm chuyển động.</p>
   <div class="clips">
-    <figure class="clip ph">
+    <figure class="clip">
       <div class="cbox">
-        <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-poster="assets/motion/add-to-cart-poster.webp"><source data-src="assets/motion/add-to-cart.webm" type="video/webm"><source data-src="assets/motion/add-to-cart.mp4" type="video/mp4"></video>
         <div class="mk mk-cart" aria-hidden="true"><span class="m-img"></span><span class="m-txt"><i></i><i class="s"></i><span class="m-btn"><em>Thêm vào giỏ</em><em>Đã thêm ✓</em></span></span><span class="m-bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2zM9 8a3 3 0 0 1 6 0"/></svg><b>1</b></span></div>
-        <button type="button" class="cplay"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        <button type="button" class="cplay" aria-label="Tạm dừng chuyển động"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
       </div>
       <figcaption><b>Thêm vào giỏ</b><span>Phản hồi ngay sau một lần bấm · Thương mại điện tử</span></figcaption>
     </figure>
-    <figure class="clip ph">
+    <figure class="clip">
       <div class="cbox">
-        <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-poster="assets/motion/drag-drop-poster.webp"><source data-src="assets/motion/drag-drop.webm" type="video/webm"><source data-src="assets/motion/drag-drop.mp4" type="video/mp4"></video>
         <div class="mk mk-drag" aria-hidden="true"><span class="m-pal"><u></u><u></u><u></u></span><span class="m-cv"><i></i><i class="s"></i><span class="m-slot"></span></span><span class="m-blk"></span><svg class="m-cur" viewBox="0 0 24 24"><path d="M5 3.5v14l4-4 3 6.5 2.6-1.2-3-6.3H17z"/></svg></div>
-        <button type="button" class="cplay"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        <button type="button" class="cplay" aria-label="Tạm dừng chuyển động"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
       </div>
       <figcaption><b>Kéo thả khối</b><span>Vùng thả sáng lên trước khi thả · Builder no-code</span></figcaption>
     </figure>
-    <figure class="clip ph">
+    <figure class="clip">
       <div class="cbox">
-        <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-poster="assets/motion/skeleton-poster.webp"><source data-src="assets/motion/skeleton.webm" type="video/webm"><source data-src="assets/motion/skeleton.mp4" type="video/mp4"></video>
         <div class="mk mk-skel" aria-hidden="true"><span class="m-row"><u></u><span><i></i><i class="s"></i></span></span><span class="m-row"><u></u><span><i></i><i class="s"></i></span></span><span class="m-row"><u></u><span><i></i><i class="s"></i></span></span></div>
-        <button type="button" class="cplay"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        <button type="button" class="cplay" aria-label="Tạm dừng chuyển động"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
       </div>
       <figcaption><b>Skeleton loading</b><span>Giữ bố cục đứng yên trong lúc dữ liệu đang tải</span></figcaption>
     </figure>
-    <figure class="clip ph">
+    <figure class="clip">
       <div class="cbox">
-        <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-poster="assets/motion/tabs-poster.webp"><source data-src="assets/motion/tabs.webm" type="video/webm"><source data-src="assets/motion/tabs.mp4" type="video/mp4"></video>
         <div class="mk mk-tab" aria-hidden="true"><span class="m-tabs"><b></b><b></b><b></b><span class="m-ind"></span></span><span class="m-pan"><i></i><i></i><i class="s"></i></span></div>
-        <button type="button" class="cplay"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        <button type="button" class="cplay" aria-label="Tạm dừng chuyển động"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
       </div>
       <figcaption><b>Chuyển tab</b><span>Thanh chỉ báo trượt theo mục đang chọn</span></figcaption>
     </figure>
@@ -1011,29 +981,15 @@ const f=$('#cf');if(f){f.addEventListener('submit',()=>{f.querySelectorAll('inpu
  f.addEventListener('animationend',e=>e.target.classList.remove('shake'));}
 }
 
-/* Motion: nạp video khi sắp cuộn tới; clip ngắn tự phát (tắt tiếng) khi lộ từ 50%, dừng khi khuất hoặc đổi tab.
-   Bật giảm chuyển động hoặc Tiết kiệm dữ liệu thì không tự phát: giữ ảnh tĩnh, bấm nút để xem. */
-{const box=$('#motion');if(box){
-const SD=!!(navigator.connection&&navigator.connection.saveData),AUTO=!RM&&!SD;
-const live=f=>!f.classList.contains('ph');
-/* chỉ gắn src khi sắp cần; nguồn cuối cùng lỗi (thiếu file) thì quay về bản minh hoạ */
-const feed=v=>{if(v.dataset.fed)return;v.dataset.fed='1';const f=v.closest('figure'),ss=v.querySelectorAll('source[data-src]');
- ss.length&&ss[ss.length-1].addEventListener('error',()=>{f.classList.add('ph');const it=items.find(x=>x.c===f);it&&sync(it);});
- if(v.dataset.poster)v.poster=v.dataset.poster;ss.forEach(s=>{s.src=s.dataset.src});v.load();};
-const lbl=it=>it.b.setAttribute('aria-label',(it.c.classList.contains('paused')?'Phát clip: ':'Tạm dừng clip: ')+it.name);
-const sync=it=>{const{c,v}=it,run=it.vis&&!document.hidden&&it.mode!=='off';
- if(live(c)){if(run){const p=v.play();p&&p.catch(()=>{c.classList.add('paused');lbl(it);});}else v.pause();}
- c.classList.toggle('paused',!run);lbl(it);};
-const items=[...box.querySelectorAll('.clip')].map(c=>{const it={c,v:c.querySelector('video'),b:c.querySelector('.cplay'),name:c.querySelector('figcaption b').textContent,vis:false,mode:AUTO?'auto':'off'};
- it.b.addEventListener('click',()=>{it.mode=c.classList.contains('paused')?'on':'off';if(live(c))feed(it.v);sync(it);});return it;});
-const reel=$('#reel');
-items.forEach(sync);
-if(HasIO){const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){near.unobserve(e.target);if(live(e.target))feed(e.target.querySelector('video'));}}),{rootMargin:'300px 0px'});
- [reel,...items.map(x=>x.c)].forEach(f=>f&&near.observe(f));
- const seen=new IntersectionObserver(es=>es.forEach(e=>{const it=items.find(x=>x.c===e.target);it.vis=e.isIntersecting&&e.intersectionRatio>=.5;sync(it);}),{threshold:[0,.5]});
- items.forEach(it=>seen.observe(it.c));}
-else{[reel,...items.map(x=>x.c)].forEach(f=>f&&live(f)&&feed(f.querySelector('video')));items.forEach(it=>{it.vis=true;sync(it);});}
-document.addEventListener('visibilitychange',()=>items.forEach(sync));}}
+/* Motion: chuyển động CSS chỉ chạy khi khung lộ từ 50% và tab đang mở; nút tạm dừng/phát cho từng khung.
+   Giảm chuyển động: CSS đã tắt animation, nút được ẩn. */
+{const box=$('#motion');if(box&&!RM){
+const items=[...box.querySelectorAll('.clip')].map(c=>{const it={c,b:c.querySelector('.cplay'),name:c.querySelector('figcaption b').textContent,vis:false,held:false};
+ it.b.addEventListener('click',()=>{it.held=!c.classList.contains('paused');sync(it);});return it;});
+const sync=it=>{const run=it.vis&&!document.hidden&&!it.held;it.c.classList.toggle('paused',!run);it.b.setAttribute('aria-label',(run?'Tạm dừng: ':'Phát: ')+it.name);};
+if(HasIO){const seen=new IntersectionObserver(es=>es.forEach(e=>{const it=items.find(x=>x.c===e.target);it.vis=e.isIntersecting&&e.intersectionRatio>=.5;sync(it);}),{threshold:[0,.5]});items.forEach(it=>seen.observe(it.c));}
+else items.forEach(it=>{it.vis=true;});
+items.forEach(sync);document.addEventListener('visibilitychange',()=>items.forEach(sync));}}
 
 /* thanh kính: kính lúp trượt tới mục đang xem */
 {const nav=$('#gnav'),lens=$('#gLens');if(nav){const links=[...nav.querySelectorAll('a')];let act=-1;
