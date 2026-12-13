@@ -15,6 +15,10 @@ jobs:
         with:
           urls: |
             https://tongbaody.github.io/
+            https://tongbaody.github.io/du-an/landing-page-no-code/
+            https://tongbaody.github.io/du-an/amazing/
+            https://tongbaody.github.io/du-an/thuong-mai-dien-tu/
+            https://tongbaody.github.io/du-an/dylg/
           budgetPath: ./lighthouse-budget.json
           uploadArtifacts: true
           temporaryPublicStorage: true
