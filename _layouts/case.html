@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/case.css">
+</head>
+<body>
+<a class="skip" href="#noi-dung">Bỏ qua, tới nội dung</a>
+<div class="bar"><div class="wrap">
+  <a class="mark" href="/" aria-label="Về trang chủ">TBD</a>
+  <p class="crumb"><a href="/">Tống Bảo Duy</a><span> / Case study</span> / {{ page.short }}</p>
+  <a class="back" href="/{{ page.back }}">← Trang chủ</a>
+</div><div class="prog" id="prog"></div></div>
+
+<main id="noi-dung">
+{{ content }}
+
+<nav class="band" aria-label="Case study khác"><div class="wrap next">
+  <a href="{{ page.prev_url }}"><small>← Dự án trước</small><b>{{ page.prev_title }}</b></a>
+  <a class="r" href="{{ page.next_url }}"><small>Dự án tiếp theo →</small><b>{{ page.next_title }}</b></a>
+</div></nav>
+</main>
+
+<footer class="band contact"><div class="wrap">
+  <div><h2>Cùng làm sản phẩm dễ dùng hơn?</h2><p>Mình đang tìm vị trí UI/UX Designer hoặc Front-end Developer tại TP. Hồ Chí Minh.</p></div>
+  <div class="cta-row" style="margin:0"><a class="btn p" href="mailto:baody613@gmail.com">Gửi email cho Duy</a><a class="btn" href="/#lien-he">Thông tin liên hệ</a></div>
+</div></footer>
+
+<script>
+/* thanh tiến độ đọc */
+const pg=document.getElementById('prog');
+const onS=()=>{const h=document.documentElement;const m=h.scrollHeight-h.clientHeight;pg.style.transform=`scaleX(${m>0?h.scrollTop/m:0})`;};
+addEventListener('scroll',onS,{passive:true});onS();
+</script>
+</body>
+</html>
