@@ -44,7 +44,7 @@ h2{font:700 clamp(1.75rem,1.341rem + 1.818vi,2.75rem)/1.08 var(--disp);letter-sp
 .file{font-size:var(--step--1);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .file span{color:var(--mut);font-weight:400}
 .tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.tabs a{flex:none;text-decoration:none;font-size:var(--step--1);padding:9px 12px;border-radius:8px;color:var(--mut)}
+.tabs a{flex:none;text-decoration:none;font-size:var(--step--1);padding:9px 10px;border-radius:8px;color:var(--mut)}
 .tabs a:hover{background:var(--lil);color:var(--ink)}
 .share{flex:none;background:var(--sel);color:#fff;text-decoration:none;font-weight:600;font-size:var(--step--1);padding:0 16px;min-height:40px;display:inline-flex;align-items:center;border-radius:10px}
 /* hero */
@@ -291,6 +291,69 @@ h1 .ch{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backward
 .gal figure{margin:0}.gal a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
 .gal img{display:block;width:100%;height:auto}.gal figcaption{font-size:var(--step--1);color:var(--mut);margin-top:8px}
 @media(max-width:720px){.dlinks{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Motion – showreel & micro-interaction. Khung .mk là bản minh hoạ CSS, tự ẩn khi figure không còn class "ph" (đã có video thật) */
+.reel{margin:0 0 28px}.reel figcaption,.clip figcaption{margin-top:10px}
+.reel figcaption b,.clip figcaption b{display:block;font-size:var(--step-0)}.reel figcaption span,.clip figcaption span{font-size:13px;color:var(--mut)}
+.rbox{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0b0b0f;border:1px solid var(--line)}
+.rbox video,.cbox video{display:block;width:100%;height:100%;object-fit:cover}
+.reel.ph video,.clip.ph video{display:none}.reel:not(.ph) .rph,.clip:not(.ph) .mk{display:none}
+.rph{position:absolute;inset:0;display:grid;place-items:center;color:#f0f1f7;background:radial-gradient(110% 90% at 15% 0,#1d2e62,transparent 60%),radial-gradient(80% 80% at 100% 100%,#3a1d14,transparent 60%),#0b0b0f}
+.rph-c{display:grid;justify-items:center;gap:6px;text-align:center;padding-bottom:6%}
+.rph-play{display:grid;place-items:center;width:clamp(52px,9vw,84px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);margin-bottom:10px}
+.rph-play svg{width:42%;fill:#fff;margin-left:6%}
+.rph-c b{font:700 clamp(1.25rem,.9rem + 1.6vi,2.25rem)/1.1 var(--disp);letter-spacing:-.02em}.rph-c span{color:#b0b4ba;font-size:var(--step--1)}
+.rph-tl{position:absolute;left:5%;right:5%;bottom:7%;display:flex;gap:4px;height:clamp(10px,2vw,18px)}
+.rph-tl span{flex:var(--w) 1 0;border-radius:4px;background:var(--c);opacity:.75}
+.rph-tl i{position:absolute;top:-8px;bottom:-8px;left:62%;width:2px;border-radius:2px;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.15);animation:rphHd 4.5s cubic-bezier(.4,0,.2,1) both}
+@keyframes rphHd{from{left:0}}
+.clips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 22px}
+.clip{margin:0}
+.cbox{position:relative;aspect-ratio:4/3;container-type:inline-size;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.cplay{position:absolute;right:8px;bottom:8px;z-index:2;width:34px;height:34px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(11,11,11,.72);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.cplay svg{width:16px;height:16px;fill:currentColor}.cplay .i-play,.clip.paused .cplay .i-pause{display:none}.clip.paused .cplay .i-play{display:block}
+.cplay:focus-visible{outline:2px solid var(--sel2);outline-offset:2px}
+.clip.paused .mk *,.clip.paused .mk::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.clip.ph .cplay{display:none}}
+.mk{position:absolute;inset:10px;background:#fff;border:1px solid #e0e1e6;border-radius:8px;overflow:hidden;color:#11131f}
+.mk i{display:block;height:3.4cqw;border-radius:2cqw;background:#d9d9e0}.mk i.s{width:60%}
+.mk-cart{display:flex;gap:7cqw;align-items:center;padding:0 9cqw}
+.mk-cart .m-img{flex:0 0 34cqw;aspect-ratio:1;border-radius:4cqw;background:#ffe1da}
+.mk-cart .m-txt{flex:1;display:grid;gap:3.4cqw}
+.m-btn{height:11cqw;margin-top:2cqw;border-radius:6cqw;background:#2b45f5;color:#fff;font:600 3.8cqw/11cqw "Be Vietnam Pro",system-ui,sans-serif;text-align:center;overflow:hidden;animation:mkBtn 3.2s infinite}
+.m-btn em{display:block;font-style:normal;white-space:nowrap;animation:mkBtnT 3.2s infinite}
+.m-bag{position:absolute;top:7cqw;right:7cqw;width:9cqw}.m-bag svg{display:block;width:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.m-bag b{position:absolute;top:-2cqw;right:-3cqw;min-width:5.6cqw;height:5.6cqw;border-radius:3cqw;background:#ff5a3c;color:#fff;font:700 3.4cqw/5.6cqw system-ui,sans-serif;text-align:center;animation:mkPop 3.2s infinite}
+@keyframes mkBtn{0%,18%{transform:scale(1);background:#2b45f5}24%{transform:scale(.92);background:#2b45f5}32%,82%{transform:scale(1);background:#15803d}90%,100%{background:#2b45f5}}
+@keyframes mkBtnT{0%,26%{transform:translateY(0)}34%,82%{transform:translateY(-100%)}90%,100%{transform:translateY(0)}}
+@keyframes mkPop{0%,34%{transform:scale(0)}42%{transform:scale(1.35)}50%,82%{transform:scale(1)}90%,100%{transform:scale(0)}}
+.mk-drag .m-pal{position:absolute;inset:0 auto 0 0;width:28cqw;padding:6cqw 5cqw;display:grid;gap:4cqw;align-content:start;background:#f7f8fb;border-right:1px solid #e0e1e6}
+.mk-drag .m-pal u{display:block;height:9cqw;border-radius:2.5cqw;background:#edf2fe}
+.mk-drag .m-cv{position:absolute;left:34cqw;right:6cqw;top:7cqw;display:grid;gap:3cqw}
+.m-slot{height:16cqw;border-radius:3cqw;border:.6cqw dashed transparent;animation:mkSlot 3.6s infinite}
+.m-blk{position:absolute;left:34cqw;top:19.8cqw;width:calc(100% - 40cqw);height:16cqw;border-radius:3cqw;background:#2b45f5;animation:mkBlk 3.6s cubic-bezier(.3,1.15,.5,1) infinite}
+.m-cur{position:absolute;left:82cqw;top:30cqw;width:8cqw;fill:#11131f;stroke:#fff;stroke-width:1.4;animation:mkCur 3.6s cubic-bezier(.3,1.15,.5,1) infinite}
+@keyframes mkSlot{0%,22%{border-color:transparent;background:transparent}30%,48%{border-color:#2b45f5;background:#edf2fe}54%,100%{border-color:transparent;background:transparent}}
+@keyframes mkBlk{0%{left:5cqw;top:6cqw;width:18cqw;height:9cqw;opacity:0}8%{left:5cqw;top:6cqw;width:18cqw;height:9cqw;opacity:1;box-shadow:none}18%{left:5cqw;top:6cqw;width:18cqw;height:9cqw;box-shadow:0 2cqw 5cqw rgba(43,69,245,.35)}48%{left:44cqw;top:23cqw;width:18cqw;height:9cqw;box-shadow:0 2cqw 5cqw rgba(43,69,245,.35)}58%,86%{left:34cqw;top:19.8cqw;width:calc(100% - 40cqw);height:16cqw;opacity:1;box-shadow:none}96%,100%{opacity:0}}
+@keyframes mkCur{0%,8%{left:17cqw;top:11cqw;opacity:1}18%{left:17cqw;top:11cqw}48%{left:56cqw;top:28cqw}58%,86%{left:82cqw;top:30cqw;opacity:1}96%,100%{opacity:0}}
+.mk-skel{display:grid;gap:6cqw;padding:0 9cqw;align-content:center}
+.mk-skel .m-row{display:grid;grid-template-columns:12cqw 1fr;gap:5cqw;align-items:center}.mk-skel .m-row>span{display:grid;gap:2.6cqw}
+.mk-skel u{display:block;aspect-ratio:1;border-radius:50%;background:var(--a,#8394ff);animation:mkAv 3.4s infinite}
+.mk-skel .m-row:nth-child(2){--a:#ff8466}.mk-skel .m-row:nth-child(3){--a:#ffd84d}
+.mk-skel i{background:#585d73;animation:mkLn 3.4s infinite}.mk-skel i.s{background:#b0b4ba}
+.mk-skel::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.8) 50%,transparent 70%);transform:translateX(200%);animation:mkSh 3.4s linear infinite}
+@keyframes mkAv{0%,52%{background:#e0e1e6}64%,90%{background:var(--a,#8394ff)}100%{background:#e0e1e6}}
+@keyframes mkLn{0%,52%{background:#e0e1e6}64%,90%{background:#585d73}100%{background:#e0e1e6}}
+@keyframes mkSh{0%{transform:translateX(-100%)}24%{transform:translateX(100%)}24.01%{transform:translateX(-100%)}48%{transform:translateX(100%)}48.01%,100%{transform:translateX(200%)}}
+.mk-tab{padding:9cqw}
+.mk-tab .m-tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;height:13cqw;padding:1.5cqw;border-radius:7cqw;background:#edf2fe}
+.mk-tab .m-tabs b{position:relative;z-index:1;display:block;justify-self:center;width:50%;height:2.8cqw;border-radius:2cqw;background:#8394ff}
+.m-ind{position:absolute;top:1.5cqw;bottom:1.5cqw;left:1.5cqw;width:calc((100% - 3cqw)/3);border-radius:6cqw;background:#2b45f5;animation:mkInd 4.5s cubic-bezier(.3,1.25,.5,1) infinite}
+.m-pan{display:grid;gap:3.6cqw;margin-top:9cqw;animation:mkPan 1.5s infinite}
+.m-pan i:first-child{height:6cqw;width:75%;background:#11131f}
+@keyframes mkInd{0%,25%{transform:translateX(0)}33%,58%{transform:translateX(100%)}66%,91%{transform:translateX(200%)}100%{transform:translateX(0)}}
+@keyframes mkPan{0%{opacity:0;transform:translateY(3cqw)}16%,80%{opacity:1;transform:none}100%{opacity:0}}
+@media(max-width:900px){.clips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.clips{gap:12px}.cplay{width:30px;height:30px;right:6px;bottom:6px}.mk{inset:6px}}
 /* Graphic Design – thư viện tác phẩm có bộ lọc */
 .gflt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
 .gflt button{border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:40px;padding:0 14px;border-radius:999px;font:600 var(--step--1) inherit;font-family:inherit;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
@@ -394,9 +457,9 @@ html.navhide .totop{bottom:calc(16px + env(safe-area-inset-bottom))}}
 <body>
 <div class="bar"><div class="wrap">
   <a class="mark" href="#top" aria-label="Về đầu trang">TBD</a>
-  <div class="isl" id="isl"><button type="button" class="isl-pill" id="islBtn" aria-expanded="false" aria-controls="islMenu" aria-label="Mục đang xem, bấm để mở mục lục"><span class="isl-dot" aria-hidden="true"></span><span class="isl-txt" id="islTxt">Đầu trang</span><svg class="isl-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav class="isl-menu" id="islMenu" aria-label="Đi tới mục" hidden><a href="#top">Đầu trang</a><a href="#demo">Demo</a><a href="#case">Case study</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#ecommerce">Dự án khác</a><a href="#dylg">DyLg</a><a href="#graphic">Graphic Design</a><a href="#ky-nang">Kỹ năng</a><a href="#lien-he">Liên hệ</a></nav></div><p class="sr-only" id="islLive" role="status" aria-live="polite"></p>
+  <div class="isl" id="isl"><button type="button" class="isl-pill" id="islBtn" aria-expanded="false" aria-controls="islMenu" aria-label="Mục đang xem, bấm để mở mục lục"><span class="isl-dot" aria-hidden="true"></span><span class="isl-txt" id="islTxt">Đầu trang</span><svg class="isl-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav class="isl-menu" id="islMenu" aria-label="Đi tới mục" hidden><a href="#top">Đầu trang</a><a href="#demo">Demo</a><a href="#case">Case study</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#ecommerce">Dự án khác</a><a href="#dylg">DyLg</a><a href="#graphic">Graphic Design</a><a href="#motion">Motion</a><a href="#ky-nang">Kỹ năng</a><a href="#lien-he">Liên hệ</a></nav></div><p class="sr-only" id="islLive" role="status" aria-live="polite"></p>
   <div class="file">Tống Bảo Duy <span>/ Portfolio 2026</span></div>
-  <nav class="tabs" aria-label="Mục lục"><a href="#demo">Demo</a><a href="#case">Case study</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#ecommerce">Dự án khác</a><a href="#dylg">DyLg</a><a href="#ky-nang">Kỹ năng</a></nav>
+  <nav class="tabs" aria-label="Mục lục"><a href="#demo">Demo</a><a href="#case">Case study</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#ecommerce">Dự án khác</a><a href="#dylg">DyLg</a><a href="#graphic">Graphic</a><a href="#motion">Motion</a><a href="#ky-nang">Kỹ năng</a></nav>
   <a class="share" href="mailto:baody613@gmail.com" aria-label="Gửi email cho Duy: baody613@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:6px;flex:none"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Email</a>
 </div><div class="prog" id="prog"></div></div>
 
@@ -552,6 +615,60 @@ html.navhide .totop{bottom:calc(16px + env(safe-area-inset-bottom))}}
   <div class="tags"><span class="tag">Photoshop</span><span class="tag">Illustrator</span><span class="tag">Figma</span><span class="tag">Bố cục &amp; typography</span></div>
 </div></section>
 
+<section class="band dots" id="motion"><div class="wrap">
+  <div class="fl">Motion &amp; Animation · Showreel</div>
+  <h2>Chuyển động giúp giao diện dễ hiểu hơn</h2>
+  <p class="wip">Đang dựng showreel · clip dưới đây là bản minh hoạ bằng CSS</p>
+  <p class="sub">Mình dùng motion để cho người dùng thấy điều gì vừa xảy ra: một món vừa vào giỏ, một khối vừa được thả, dữ liệu đang tải. Mỗi chuyển động đều ngắn, có mục đích và tự tắt khi máy bạn bật chế độ giảm chuyển động.</p>
+  <!-- VIDEO THẬT: đặt file vào assets/motion/ đúng tên trong data-src / data-poster, rồi xoá class "ph" ở figure tương ứng.
+       Clip ngắn: WebM (VP9) + MP4 (H.264), không tiếng, 3–6 giây, 800×600, mỗi file nên dưới 500 KB. Showreel: 1920×1080, có thể có tiếng. -->
+  <figure class="reel ph" id="reel">
+    <div class="rbox">
+      <video controls playsinline preload="none" data-poster="assets/motion/showreel-poster.webp" aria-label="Showreel motion 2026"><source data-src="assets/motion/showreel.webm" type="video/webm"><source data-src="assets/motion/showreel.mp4" type="video/mp4"></video>
+      <div class="rph" aria-hidden="true">
+        <div class="rph-c"><span class="rph-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>Showreel 2026</b><span>Đang dựng, sẽ cập nhật sớm</span></div>
+        <div class="rph-tl"><span style="--w:18;--c:#2b45f5"></span><span style="--w:11;--c:#ff5a3c"></span><span style="--w:22;--c:#8394ff"></span><span style="--w:9;--c:#ffd84d"></span><span style="--w:20;--c:#2b45f5"></span><span style="--w:14;--c:#ff5a3c"></span><i></i></div>
+      </div>
+    </div>
+    <figcaption><b>Showreel 2026</b><span>Motion UI, micro-interaction và hoạt hình cho ấn phẩm mạng xã hội</span></figcaption>
+  </figure>
+  <div class="clips">
+    <figure class="clip ph">
+      <div class="cbox">
+        <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-poster="assets/motion/add-to-cart-poster.webp"><source data-src="assets/motion/add-to-cart.webm" type="video/webm"><source data-src="assets/motion/add-to-cart.mp4" type="video/mp4"></video>
+        <div class="mk mk-cart" aria-hidden="true"><span class="m-img"></span><span class="m-txt"><i></i><i class="s"></i><span class="m-btn"><em>Thêm vào giỏ</em><em>Đã thêm ✓</em></span></span><span class="m-bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2zM9 8a3 3 0 0 1 6 0"/></svg><b>1</b></span></div>
+        <button type="button" class="cplay"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+      </div>
+      <figcaption><b>Thêm vào giỏ</b><span>Phản hồi ngay sau một lần bấm · Thương mại điện tử</span></figcaption>
+    </figure>
+    <figure class="clip ph">
+      <div class="cbox">
+        <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-poster="assets/motion/drag-drop-poster.webp"><source data-src="assets/motion/drag-drop.webm" type="video/webm"><source data-src="assets/motion/drag-drop.mp4" type="video/mp4"></video>
+        <div class="mk mk-drag" aria-hidden="true"><span class="m-pal"><u></u><u></u><u></u></span><span class="m-cv"><i></i><i class="s"></i><span class="m-slot"></span></span><span class="m-blk"></span><svg class="m-cur" viewBox="0 0 24 24"><path d="M5 3.5v14l4-4 3 6.5 2.6-1.2-3-6.3H17z"/></svg></div>
+        <button type="button" class="cplay"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+      </div>
+      <figcaption><b>Kéo thả khối</b><span>Vùng thả sáng lên trước khi thả · Builder no-code</span></figcaption>
+    </figure>
+    <figure class="clip ph">
+      <div class="cbox">
+        <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-poster="assets/motion/skeleton-poster.webp"><source data-src="assets/motion/skeleton.webm" type="video/webm"><source data-src="assets/motion/skeleton.mp4" type="video/mp4"></video>
+        <div class="mk mk-skel" aria-hidden="true"><span class="m-row"><u></u><span><i></i><i class="s"></i></span></span><span class="m-row"><u></u><span><i></i><i class="s"></i></span></span><span class="m-row"><u></u><span><i></i><i class="s"></i></span></span></div>
+        <button type="button" class="cplay"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+      </div>
+      <figcaption><b>Skeleton loading</b><span>Giữ bố cục đứng yên trong lúc dữ liệu đang tải</span></figcaption>
+    </figure>
+    <figure class="clip ph">
+      <div class="cbox">
+        <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-poster="assets/motion/tabs-poster.webp"><source data-src="assets/motion/tabs.webm" type="video/webm"><source data-src="assets/motion/tabs.mp4" type="video/mp4"></video>
+        <div class="mk mk-tab" aria-hidden="true"><span class="m-tabs"><b></b><b></b><b></b><span class="m-ind"></span></span><span class="m-pan"><i></i><i></i><i class="s"></i></span></div>
+        <button type="button" class="cplay"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+      </div>
+      <figcaption><b>Chuyển tab</b><span>Thanh chỉ báo trượt theo mục đang chọn</span></figcaption>
+    </figure>
+  </div>
+  <div class="tags"><span class="tag">Motion UI</span><span class="tag">Micro-interaction</span><span class="tag">CSS Animation</span><span class="tag">Prototype</span></div>
+</div></section>
+
 <section class="band lil" id="ky-nang"><div class="wrap">
   <div class="fl">Thư viện thành phần</div>
   <h2>Kỹ năng và học vấn</h2>
@@ -567,7 +684,7 @@ html.navhide .totop{bottom:calc(16px + env(safe-area-inset-bottom))}}
 </div></section>
 
 <button type="button" class="totop" id="toTop" aria-label="Về đầu trang"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<nav class="gnav" id="gnav" aria-label="Điều hướng nhanh"><span class="gnav-lens" id="gLens" aria-hidden="true"></span><a href="#top" data-sec="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>Trang chủ</span></a><a href="#demo" data-sec="demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v14l4-4 3 6.5 2.6-1.2-3-6.3H17z"/></svg><span>Demo</span></a><a href="#case" data-sec="case ecommerce dylg graphic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M9 9.5v10"/></svg><span>Dự án</span></a><a href="#kinh-nghiem" data-sec="kinh-nghiem ky-nang"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17"/></svg><span>Kinh nghiệm</span></a><a href="#lien-he" data-sec="lien-he"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg><span>Liên hệ</span></a></nav>
+<nav class="gnav" id="gnav" aria-label="Điều hướng nhanh"><span class="gnav-lens" id="gLens" aria-hidden="true"></span><a href="#top" data-sec="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>Trang chủ</span></a><a href="#demo" data-sec="demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v14l4-4 3 6.5 2.6-1.2-3-6.3H17z"/></svg><span>Demo</span></a><a href="#case" data-sec="case ecommerce dylg graphic motion"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M9 9.5v10"/></svg><span>Dự án</span></a><a href="#kinh-nghiem" data-sec="kinh-nghiem ky-nang"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17"/></svg><span>Kinh nghiệm</span></a><a href="#lien-he" data-sec="lien-he"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg><span>Liên hệ</span></a></nav>
 <footer class="band contact" id="lien-he"><div class="wrap">
   <div><h2 class="ctaT" id="ctaT">Cùng làm sản phẩm dễ dùng hơn?</h2><p>Mình rất vui được trao đổi về vị trí UI/UX Designer hoặc Front-end Developer tại đội của bạn.</p></div>
   <div class="cl">
@@ -894,12 +1011,36 @@ const f=$('#cf');if(f){f.addEventListener('submit',()=>{f.querySelectorAll('inpu
  f.addEventListener('animationend',e=>e.target.classList.remove('shake'));}
 }
 
+/* Motion: nạp video khi sắp cuộn tới; clip ngắn tự phát (tắt tiếng) khi lộ từ 50%, dừng khi khuất hoặc đổi tab.
+   Bật giảm chuyển động hoặc Tiết kiệm dữ liệu thì không tự phát: giữ ảnh tĩnh, bấm nút để xem. */
+{const box=$('#motion');if(box){
+const SD=!!(navigator.connection&&navigator.connection.saveData),AUTO=!RM&&!SD;
+const live=f=>!f.classList.contains('ph');
+/* chỉ gắn src khi sắp cần; nguồn cuối cùng lỗi (thiếu file) thì quay về bản minh hoạ */
+const feed=v=>{if(v.dataset.fed)return;v.dataset.fed='1';const f=v.closest('figure'),ss=v.querySelectorAll('source[data-src]');
+ ss.length&&ss[ss.length-1].addEventListener('error',()=>{f.classList.add('ph');const it=items.find(x=>x.c===f);it&&sync(it);});
+ if(v.dataset.poster)v.poster=v.dataset.poster;ss.forEach(s=>{s.src=s.dataset.src});v.load();};
+const lbl=it=>it.b.setAttribute('aria-label',(it.c.classList.contains('paused')?'Phát clip: ':'Tạm dừng clip: ')+it.name);
+const sync=it=>{const{c,v}=it,run=it.vis&&!document.hidden&&it.mode!=='off';
+ if(live(c)){if(run){const p=v.play();p&&p.catch(()=>{c.classList.add('paused');lbl(it);});}else v.pause();}
+ c.classList.toggle('paused',!run);lbl(it);};
+const items=[...box.querySelectorAll('.clip')].map(c=>{const it={c,v:c.querySelector('video'),b:c.querySelector('.cplay'),name:c.querySelector('figcaption b').textContent,vis:false,mode:AUTO?'auto':'off'};
+ it.b.addEventListener('click',()=>{it.mode=c.classList.contains('paused')?'on':'off';if(live(c))feed(it.v);sync(it);});return it;});
+const reel=$('#reel');
+items.forEach(sync);
+if(HasIO){const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){near.unobserve(e.target);if(live(e.target))feed(e.target.querySelector('video'));}}),{rootMargin:'300px 0px'});
+ [reel,...items.map(x=>x.c)].forEach(f=>f&&near.observe(f));
+ const seen=new IntersectionObserver(es=>es.forEach(e=>{const it=items.find(x=>x.c===e.target);it.vis=e.isIntersecting&&e.intersectionRatio>=.5;sync(it);}),{threshold:[0,.5]});
+ items.forEach(it=>seen.observe(it.c));}
+else{[reel,...items.map(x=>x.c)].forEach(f=>f&&live(f)&&feed(f.querySelector('video')));items.forEach(it=>{it.vis=true;sync(it);});}
+document.addEventListener('visibilitychange',()=>items.forEach(sync));}}
+
 /* thanh kính: kính lúp trượt tới mục đang xem */
 {const nav=$('#gnav'),lens=$('#gLens');if(nav){const links=[...nav.querySelectorAll('a')];let act=-1;
 const place=()=>{if(act<0){lens.style.width='0';return}const a=links[act];lens.style.width=a.offsetWidth+'px';lens.style.transform=`translateX(${a.offsetLeft}px)`;};
 const set=(id,force)=>{if(window.navLock&&!force)return;const i=links.findIndex(a=>a.dataset.sec.split(' ').includes(id));if(i<0||i===act)return;act=i;links.forEach((a,k)=>a.setAttribute('aria-current',k===i?'true':'false'));place();};
 if(HasIO){const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set(e.target.id)}),{rootMargin:'-40% 0px -55% 0px'});
- ['top','demo','case','kinh-nghiem','ecommerce','dylg','ky-nang','lien-he'].forEach(id=>{const el=document.getElementById(id);el&&ob.observe(el)});}
+ ['top','demo','case','kinh-nghiem','ecommerce','dylg','graphic','motion','ky-nang','lien-he'].forEach(id=>{const el=document.getElementById(id);el&&ob.observe(el)});}
 set('top');addEventListener('resize',place);
 nav.addEventListener('pointerdown',()=>{nav.classList.add('press')});addEventListener('pointerup',()=>nav.classList.remove('press'));
 let want=null;links.forEach(a=>a.addEventListener('click',()=>{want=a.dataset.sec.split(' ')[0];act=-1;set(want,true);}));addEventListener('navdone',()=>{if(want){act=-1;set(want,true);want=null;}});}}
