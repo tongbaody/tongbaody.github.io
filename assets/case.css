@@ -138,3 +138,11 @@ ul.list li{margin-bottom:6px}
 @media(max-width:640px){.crumb span{display:none}.duo,.links,.next{grid-template-columns:minmax(0,1fr)}.next a.r{text-align:left}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{flex-direction:column}.flow li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-11px;transform:translate(-50%,50%)}}
 @media(max-width:420px){.meta{grid-template-columns:minmax(0,1fr)}.meta div{border-right:0;border-bottom:1px solid var(--line)}.meta div:last-child{border-bottom:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* minh hoạ: 3 mẫu phổ biến + Xem thêm */
+.tpl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:560px}
+.tpl-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.tpl-h span{font-size:12px;font-weight:700;color:#1d1a0b;background:var(--sticky);padding:2px 8px;border-radius:5px}
+.tpl-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tpl-g div{border:1px solid var(--line);border-radius:10px;padding:8px;font-size:13px}
+.tpl-g i{display:block;aspect-ratio:4/3;border-radius:6px;background:linear-gradient(135deg,var(--lil),light-dark(#dfe6fd,#22305e));margin-bottom:6px}
+.tpl-more{display:inline-block;margin-top:12px;font-weight:600;font-size:var(--step--1);color:var(--sel2)}
